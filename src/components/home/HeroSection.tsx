@@ -21,7 +21,7 @@ const HeroSection = ({ personal }: { personal: Personal }) => {
       >
         <CastlePanel>
 
-        <div className="relative isolate bg-card rounded-2xl pixel-frame overflow-hidden p-8 lg:pr-[300px] xl:pr-[370px] text-center lg:text-left">
+        <div className="relative isolate bg-card pixel-frame overflow-hidden p-8 lg:pr-[300px] xl:pr-[370px] text-center lg:text-left">
           {/* Canopy light behind the portrait: the subject wears all black, so
               on the dark theme this glow is what keeps him off the card. */}
           <div

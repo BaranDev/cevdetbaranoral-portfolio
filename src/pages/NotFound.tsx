@@ -37,14 +37,14 @@ const NotFound = () => {
       >
         <Link
           to="/"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
+          className="flex items-center justify-center gap-2 px-6 py-3 arcade-btn face-red font-medium"
         >
           <Home size={18} />
           go home
         </Link>
         <button
           onClick={() => window.history.back()}
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-surface border border-outline/20 text-text rounded-xl font-medium hover:bg-card-alt transition-colors"
+          className="flex items-center justify-center gap-2 px-6 py-3 arcade-btn face-white font-medium"
         >
           <MoveLeft size={18} />
           go back

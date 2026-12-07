@@ -63,15 +63,15 @@
   --color-disabled: var(--color-disabled);
   --color-disabled-text: var(--color-disabled-text);
 
-  /* Pixel UI: kill all rounding site-wide */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  /* Rounded, floating UI (matches the top bar); castle interiors opt out */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
 
   /* Fonts */
   /* Two families: Alagard for headings only, Pixelify Sans for everything else.
@@ -91,77 +91,188 @@
   --text-display: clamp(1.75rem, 4.5vw, 2.75rem);
 }
 
-/* Base Theme Variables */
+/* Base Theme Variables
+   Design language: Retro Arcade Salon, two rooms of one arcade.
+   Light: a Japanese game center by day (cream candy cabinets, lime trim).
+   Dark: an American arcade after hours (black laminate, red T-molding,
+   amber phosphor, a black-light carpet). Arcade button colours (--btn-*)
+   are the real pushbutton set and are the same in both rooms. */
 :root {
   --sidebar-w: 220px;
+  --topbar-h: 60px;
 
-  /* Light Theme */
-  --color-background: #e6d8b8;
-  --color-surface: #f4ead2;
-  --color-text: #33291a;
-  --color-primary: #7d3f2a;
-  --color-secondary: #6a5a38;
-  --color-accent: #a8781f;
-  --color-magical: #5a4a8a;
-  --color-firefly: #ffe87a;
-  --color-mushroom: #b8432e;
-  --color-canopy: #8a7a4a;
-  --color-glow: #d4a942;
-  --color-outline: #4a3a24;
-  --color-card: #f0e4c4;
-  --color-card-alt: #e8dcba;
-  --color-success: #4a7a3a;
-  --color-danger: #a83a2a;
-  --color-warning: #b8862c;
-  --color-info: #3a5a9a;
-  --color-disabled: #d8ccaa;
-  --color-disabled-text: #96885f;
-  --color-panel-shadow: rgba(74, 58, 36, 0.5);
-  --frame-src: url("/assets/ui/frame-light.png");
+  /* Pushbutton set (Sanwa/Happ colours), same in both rooms */
+  --btn-red: #d12f27;
+  --btn-yellow: #f2c230;
+  --btn-blue: #2f62c9;
+  --btn-green: #2f9a46;
+  --btn-white: #efeee8;
+  --btn-black: #26242c;
+  --btn-ink: #1c1a22; /* label on yellow / white faces */
+  --btn-neutral: var(--btn-white);
+  --btn-neutral-label: var(--btn-ink);
+
+  --color-btn: var(--btn-white);
+  --color-btn-ground: rgba(30, 28, 36, 0.3);
+  --color-btn-line: #1c1a22;
+  --color-frame-line: #2a2d3a;
+  --trim: #8cc63f; /* candy-cab lime stripe */
+  --coin: #ff3b2f; /* coin-door price light */
+  --phosphor: #ffb547; /* CRT amber */
+  --led-on: #3fd75f;
+  --led-off: #1f5a2c;
+  --tint: 18%;
+  --lift: rgb(30 28 36 / 0.16); /* lifted-text shadow */
+  /* CRT, light room: a bright screen, dark ink, no glow */
+  --crt-bg: #f3f5ef;
+  --crt-edge: #d3d8cf;
+  --crt-vignette: rgb(40 45 40 / 0.35);
+  --crt-scan: rgb(0 0 0 / 0.06);
+  --crt-fg: #1f2230;
+  --crt-dim: #4b5262;
+  --crt-amber: #a34a00;
+  --crt-red: #b3261e;
+  --crt-glow-amber: none;
+  --crt-glow-red: none;
+  --crt-mask: 0.035;
+  --crt-glare: 0.5;
+  --crt-corner: 0.18;
+  --hi: rgb(255 255 255 / 0.75); /* engraving: light lip */
+  --lo: rgb(28 26 34 / 0.3); /* engraving: dark cut */
+  --floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%23e6e2d9'/%3E%3Crect width='1' height='1' fill='%23e2ded5'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23e2ded5'/%3E%3C/svg%3E");
+  --floor-size: 64px 64px;
+
+  /* Light room */
+  --color-background: #e6e2d9;
+  --color-surface: #f1ede4;
+  --color-text: #1f2230;
+  --color-primary: #b3261e;
+  --color-secondary: #565b6a;
+  --color-accent: #2b6e2b;
+  --color-magical: #2f62c9;
+  --color-firefly: #f2c230;
+  --color-mushroom: #d12f27;
+  --color-canopy: #8cc63f;
+  --color-glow: #f2c230;
+  --color-outline: #2a2d3a;
+  --color-card: #f7f4ed;
+  --color-card-alt: #ece7dc;
+  --color-success: #2b6e2b;
+  --color-danger: #b3261e;
+  --color-warning: #8a5d00;
+  --color-info: #2f62c9;
+  --color-disabled: #dcd7cc;
+  --color-disabled-text: #8b8778;
+  --color-panel-shadow: rgba(30, 28, 36, 0.3);
 }
 
 .dark {
-  /* Dark Theme */
-  --color-background: #0b0d1e;
-  --color-surface: #161936;
-  --color-text: #e8e4d0;
-  --color-primary: #4a62c8;
-  --color-secondary: #8a94cc;
-  --color-accent: #d8b04a;
-  --color-magical: #a184ff;
-  --color-firefly: #ffe87a;
-  --color-mushroom: #e86a5a;
-  --color-canopy: #3a4a8a;
-  --color-glow: #e2c676;
-  --color-outline: #b8bcd8;
-  --color-card: #12142c;
-  --color-card-alt: #1a1d3e;
-  --color-success: #6ac980;
-  --color-danger: #f08a7a;
-  --color-warning: #e5ba52;
-  --color-info: #7fa8ff;
-  --color-disabled: #1e2140;
-  --color-disabled-text: #5a5f85;
-  --color-panel-shadow: transparent; /* flat FF-menu look, no drop shadow */
-  --frame-src: url("/assets/ui/frame-dark.png");
+  /* Dark room */
+  --color-background: #0c0b10;
+  --color-surface: #141219;
+  --color-text: #ece6d6;
+  --color-primary: #ffb547;
+  --color-secondary: #a8a3b6;
+  --color-accent: #5fd8ff;
+  --color-magical: #ff5fd2;
+  --color-firefly: #ffe14d;
+  --color-mushroom: #ff3b2f;
+  --color-canopy: #2a2633;
+  --color-glow: #ffb547;
+  --color-outline: #c9c4d6;
+  --color-card: #17151d;
+  --color-card-alt: #1f1c27;
+  --color-success: #5dff7a;
+  --color-danger: #ff6b5f;
+  --color-warning: #ffb547;
+  --color-info: #5fd8ff;
+  --color-disabled: #1f1c27;
+  --color-disabled-text: #5f5a6c;
+  --color-panel-shadow: rgba(0, 0, 0, 0.6);
+  --color-btn-ground: rgba(0, 0, 0, 0.6);
+  --color-btn-line: #050407;
+  --color-frame-line: rgb(255 255 255 / 0.1);
+  --trim: #d62f2f; /* red T-molding */
+  --btn-neutral: var(--btn-black);
+  --btn-neutral-label: #efeee8;
+  --led-on: #5dff7a;
+  --led-off: #1b4026;
+  --tint: 10%;
+  --lift: rgb(0 0 0 / 0.65);
+  /* CRT, dark room: dark glass, glowing phosphor */
+  --crt-bg: #161a24;
+  --crt-edge: #07080c;
+  --crt-vignette: rgb(0 0 0 / 0.85);
+  --crt-scan: rgb(0 0 0 / 0.3);
+  --crt-fg: #e8eef8;
+  --crt-dim: #c9d2e3;
+  --crt-amber: #ffb547;
+  --crt-red: #ff5f57;
+  --crt-glow-amber: 0 0 6px rgb(255 181 71 / 0.55);
+  --crt-glow-red: 0 0 5px rgb(255 95 87 / 0.45);
+  --crt-mask: 0.05;
+  --crt-glare: 0.09;
+  --crt-corner: 0.55;
+  --hi: rgb(255 255 255 / 0.08);
+  --lo: rgb(0 0 0 / 0.7);
+  --floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'%3E%3Cg opacity='0.14'%3E%3Crect x='9' y='8' width='2' height='1' fill='%23ff3fd2'/%3E%3Crect x='8' y='9' width='4' height='2' fill='%23ff3fd2'/%3E%3Crect x='9' y='11' width='2' height='1' fill='%23ff3fd2'/%3E%3Crect x='6' y='10' width='8' height='1' fill='%2335e0ff'/%3E%3Crect x='42' y='4' width='1' height='5' fill='%23ffe14d'/%3E%3Crect x='40' y='6' width='5' height='1' fill='%23ffe14d'/%3E%3Crect x='26' y='20' width='1' height='1' fill='%2335e0ff'/%3E%3Crect x='27' y='21' width='1' height='1' fill='%2335e0ff'/%3E%3Crect x='28' y='22' width='1' height='1' fill='%2335e0ff'/%3E%3Crect x='29' y='21' width='1' height='1' fill='%2335e0ff'/%3E%3Crect x='30' y='20' width='1' height='1' fill='%2335e0ff'/%3E%3Crect x='31' y='21' width='1' height='1' fill='%2335e0ff'/%3E%3Crect x='32' y='22' width='1' height='1' fill='%2335e0ff'/%3E%3Crect x='54' y='30' width='1' height='1' fill='%235dff7a'/%3E%3Crect x='53' y='31' width='3' height='1' fill='%235dff7a'/%3E%3Crect x='52' y='32' width='5' height='1' fill='%235dff7a'/%3E%3Crect x='16' y='30' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='58' y='12' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='12' y='44' width='1' height='5' fill='%23ff8a3d'/%3E%3Crect x='10' y='46' width='5' height='1' fill='%23ff8a3d'/%3E%3Crect x='38' y='50' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='39' y='51' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='40' y='52' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='41' y='51' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='42' y='50' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='43' y='51' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='44' y='52' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='51' y='58' width='2' height='1' fill='%2335e0ff'/%3E%3Crect x='50' y='59' width='4' height='2' fill='%2335e0ff'/%3E%3Crect x='51' y='61' width='2' height='1' fill='%2335e0ff'/%3E%3Crect x='48' y='60' width='8' height='1' fill='%23ffe14d'/%3E%3Crect x='24' y='58' width='1' height='1' fill='%23ff3fd2'/%3E%3Crect x='23' y='59' width='3' height='1' fill='%23ff3fd2'/%3E%3Crect x='22' y='60' width='5' height='1' fill='%23ff3fd2'/%3E%3Crect x='32' y='38' width='1' height='1' fill='%235dff7a'/%3E%3Crect x='4' y='62' width='1' height='1' fill='%2335e0ff'/%3E%3C/g%3E%3C/svg%3E");
+  --floor-size: 256px 256px;
 }
 
-/* JRPG window: 9-slice pixel frame with stepped corners + gold inner line */
+/* Face colours for arcade buttons: set the face + a readable label */
+@utility face-red {
+  --btn-face: var(--btn-red);
+  --btn-label: #fff;
+}
+@utility face-blue {
+  --btn-face: var(--btn-blue);
+  --btn-label: #fff;
+}
+@utility face-green {
+  --btn-face: var(--btn-green);
+  --btn-label: #fff;
+}
+@utility face-black {
+  --btn-face: var(--btn-black);
+  --btn-label: #efeee8;
+}
+@utility face-yellow {
+  --btn-face: var(--btn-yellow);
+  --btn-label: var(--btn-ink);
+}
+/* neutral: white in the light room, black in the dark room */
+@utility face-neutral {
+  --btn-face: var(--btn-neutral);
+  --btn-label: var(--btn-neutral-label);
+}
+@utility face-white {
+  --btn-face: var(--btn-white);
+  --btn-label: var(--btn-ink);
+}
+
+/* Castle interior panel (hero, section headings): square, the castle walls
+   frame it. Light: ink edge + butter inner line (the old gold line, in the
+   palette). Dark: a faint edge only (see the unlayered rule at the end). */
 @utility pixel-frame {
   border: 8px solid transparent;
-  border-image: var(--frame-src) 8 / 8px round;
-  image-rendering: pixelated;
-  background-clip: padding-box;
-  box-shadow: 6px 6px 0 var(--color-panel-shadow);
+  background-clip: border-box;
+  outline: 2px solid var(--color-frame-line);
+  outline-offset: -2px;
+  box-shadow:
+    inset 0 0 0 2px var(--trim),
+    0 6px 0 var(--color-btn-ground);
 }
 
-/* Cards share the same window chrome */
+/* Floating panel: every card, the sidebar, drawers and dialogs. Same look
+   as the top bar: 2px edge + hard drop shadow; rounding comes from the
+   element's rounded-* class. The 8px transparent border is kept (and
+   painted) so existing spacing doesn't shift. */
 @utility shadow-neumorphic {
   border: 8px solid transparent;
-  border-image: var(--frame-src) 8 / 8px round;
-  image-rendering: pixelated;
-  background-clip: padding-box;
-  box-shadow: 6px 6px 0 var(--color-panel-shadow);
+  background-clip: border-box;
+  box-shadow:
+    0 0 0 2px var(--color-frame-line),
+    0 6px 0 var(--color-btn-ground);
 }
 
 /* Small controls: simple 2px ring + hard shadow (a full window would swallow them) */
@@ -171,10 +282,246 @@
     4px 4px 0 var(--color-panel-shadow);
 }
 
+/* Arcade start button: lit translucent plastic face in a black housing,
+   sitting on a plunger (--btn-rest tall). --btn-press moves the face; the
+   plunger shrinks by the same amount, so the bottom edge stays planted.
+   Hover lifts 2px, active (and aria-pressed) sinks to 2px. Colour comes
+   from a face-* utility (default white). Labels are printed in caps.
+   arcade-btn-round turns it into a concave round pushbutton with a rim. */
+@utility arcade-btn {
+  --btn-face: var(--color-btn);
+  --btn-rest: 8px;
+  --btn-press: 0px;
+  --btn-ring: 2px;
+  --btn-rim: 0 0 0 0 transparent;
+  --btn-drop: calc(var(--btn-rest) - var(--btn-press));
+  border-radius: 8px;
+  color: var(--btn-label, var(--btn-ink));
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-face), white 26%),
+    var(--btn-face) 48%,
+    color-mix(in srgb, var(--btn-face), black 10%)
+  );
+  transform: translateY(var(--btn-press));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.25),
+    inset 0 -3px 0 rgb(0 0 0 / 0.2),
+    var(--btn-rim),
+    0 var(--btn-drop) 0 calc(var(--btn-ring) - 2px)
+      color-mix(in srgb, var(--btn-face), black 45%),
+    0 0 0 var(--btn-ring) var(--color-btn-line),
+    0 var(--btn-drop) 0 var(--btn-ring) var(--color-btn-line),
+    0 calc(var(--btn-drop) + 4px) 0 var(--btn-ring) var(--color-btn-ground);
+  transition:
+    transform 80ms steps(2, end),
+    box-shadow 80ms steps(2, end);
+  &:hover {
+    --btn-press: -2px;
+  }
+  &:active,
+  &[aria-pressed="true"],
+  &[aria-current="true"] {
+    --btn-press: calc(var(--btn-rest) - 2px);
+  }
+}
+/* Round concave pushbutton: dished face (shaded at the top, lit low) and
+   a lighter rim ring, like a Sanwa button in its housing */
+@utility arcade-btn-round {
+  border-radius: 9999px;
+  --btn-ring: 5px;
+  --btn-rim: 0 0 0 3px color-mix(in srgb, var(--btn-face), white 32%);
+  background: radial-gradient(
+    circle at 50% 66%,
+    color-mix(in srgb, var(--btn-face), white 22%),
+    var(--btn-face) 50%,
+    color-mix(in srgb, var(--btn-face), black 24%)
+  );
+}
+
 @utility shadow-pixel-pressed {
   box-shadow:
     0 0 0 2px var(--color-outline),
     2px 2px 0 var(--color-panel-shadow);
+}
+
+/* ── Lifted text ──
+   Letters stand off their container: one clean hard shadow cast straight
+   down onto the surface (--lift is tuned per room). */
+@utility text-lift {
+  text-shadow: 0 2px 0 var(--lift);
+}
+
+/* ── CRT screen ──
+   A curved tube behind a thin black bezel. Layers, back to front:
+   the glass (radial falloff), an RGB aperture-grille mask (::before, under
+   the content), the content, then scanlines + corner vignette + a curved
+   glare across the top (::after, over the content). Depth comes from inset
+   shadows: the glass sits recessed in the bezel. Light room: a bright
+   screen with dark ink; dark room: dark glass with glowing phosphor.
+   Colours come from the --crt-* tokens. Content inside must be relative. */
+@utility crt {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px / 26px;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, var(--crt-bg) 0%, var(--crt-edge) 100%);
+  color: var(--crt-fg);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 6px 14px rgb(0 0 0 / 0.35),
+    inset 0 0 26px var(--crt-vignette),
+    0 0 0 1px #1d1b22,
+    0 1px 0 1px var(--hi);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      rgb(255 0 0 / var(--crt-mask)) 0 1px,
+      rgb(0 255 0 / var(--crt-mask)) 1px 2px,
+      rgb(0 0 255 / var(--crt-mask)) 2px 3px
+    );
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse 70% 38% at 32% 0%, rgb(255 255 255 / var(--crt-glare)), transparent 70%),
+      radial-gradient(ellipse 85% 85% at 50% 50%, transparent 60%, rgb(0 0 0 / var(--crt-corner)) 100%),
+      repeating-linear-gradient(0deg, var(--crt-scan) 0 1px, transparent 1px 3px);
+  }
+}
+@utility phosphor {
+  color: var(--crt-amber);
+  text-shadow: var(--crt-glow-amber);
+}
+@utility crt-label {
+  color: var(--crt-red);
+  text-shadow: var(--crt-glow-red);
+}
+@utility crt-dim {
+  color: var(--crt-dim);
+}
+
+/* Coin door: the black textured metal panel at the base of a cabinet.
+   Same in both rooms (coin doors are black metal); it re-points the text
+   tokens so everything inside reads light on the metal. */
+@utility coin-door {
+  --color-text: #e6e3da;
+  --color-secondary: #a19eab;
+  --color-primary: #ffb547;
+  --color-frame-line: rgb(255 255 255 / 0.1);
+  background-color: #1b1a1f;
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1.4px),
+    radial-gradient(rgb(0 0 0 / 0.35) 1px, transparent 1.4px);
+  background-size: 6px 6px, 6px 6px;
+  background-position: 0 0, 3px 3px;
+  color: var(--color-text);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.08),
+    inset 0 -2px 0 rgb(0 0 0 / 0.5),
+    0 0 0 2px var(--color-btn-line);
+}
+
+/* T-molding: the coloured plastic edge trim on a cabinet */
+@utility t-molding {
+  outline: 3px solid var(--trim);
+  outline-offset: -3px;
+}
+
+/* Control panel: the darker, angled deck at the bottom of a cabinet */
+@utility control-deck {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-card-alt), black 6%),
+    color-mix(in srgb, var(--color-card-alt), black 14%)
+  );
+  box-shadow:
+    inset 0 2px 0 var(--lo),
+    inset 0 3px 0 var(--hi);
+}
+
+/* ── Sidebar keys: one connected block of uniform keys, lifted ──
+   key-stack is the block: thin housing line + a plunger side under it,
+   like the other buttons. Each key is a segment (shared 2px seams); the
+   active key (aria-current) sits pressed in. Neutral face per room. */
+@utility key-stack {
+  --btn-face: var(--btn-neutral);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow:
+    0 5px 0 0 color-mix(in srgb, var(--btn-face), black 45%),
+    0 0 0 2px var(--color-btn-line),
+    0 5px 0 2px var(--color-btn-line),
+    0 9px 0 2px var(--color-btn-ground);
+}
+@utility key {
+  color: var(--btn-neutral-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-face), white 22%),
+    var(--btn-face) 52%,
+    color-mix(in srgb, var(--btn-face), black 8%)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  transition: transform 80ms steps(2, end);
+  & + & {
+    border-top: 2px solid var(--color-btn-line);
+  }
+  /* click: the key snaps down 2px and darkens, then springs back */
+  &:active {
+    transform: translateY(2px);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--btn-face), black 20%),
+      color-mix(in srgb, var(--btn-face), black 10%)
+    );
+    box-shadow: inset 0 3px 0 rgb(0 0 0 / 0.28);
+  }
+  &:hover {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--btn-face), white 32%),
+      color-mix(in srgb, var(--btn-face), white 8%)
+    );
+  }
+  &[aria-current="true"] {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--btn-face), black 16%),
+      color-mix(in srgb, var(--btn-face), black 6%)
+    );
+    box-shadow:
+      inset 0 3px 0 rgb(0 0 0 / 0.22),
+      inset 0 -1px 0 rgb(255 255 255 / 0.15);
+  }
+}
+
+/* Marquee: a backlit lightbox held by metal retainer strips (top and
+   bottom). Light room: white candy-cab glass with the lime stripe; dark
+   room: lit artwork glowing warm into the room. */
+@utility marquee {
+  background:
+    radial-gradient(ellipse 60% 140% at 50% 50%, rgb(255 255 255 / 0.9), transparent 70%),
+    linear-gradient(180deg, #fffdf6, #efe9dc);
+  box-shadow:
+    inset 0 3px 0 #b9b5ab,
+    inset 0 4px 0 #f4f2ec,
+    inset 0 -3px 0 #b9b5ab,
+    inset 0 -7px 0 var(--trim),
+    0 0 0 2px var(--color-btn-line),
+    0 6px 0 var(--color-btn-ground);
 }
 
 @layer base {
@@ -277,6 +624,41 @@
     }
   }
 
+  /* Sticky section headings: the strip behind the battlements is only
+     filled while the heading is stuck (scroll-state queries; browsers
+     without them just show the gaps). */
+  .sticky-heading {
+    container-type: scroll-state;
+  }
+  .sticky-fill {
+    display: none;
+  }
+  @container scroll-state(stuck: top) {
+    .sticky-fill {
+      display: block;
+    }
+  }
+
+  /* Voxel LED (VoxelLed.tsx): lit = LED colour + glow, then dark, in
+     hard steps. Faces are currentColor, so only color/filter animate. */
+  .voxel-led {
+    color: var(--led-on);
+    filter: drop-shadow(0 0 3px var(--led-on));
+    animation: ledBlink 1.2s steps(1, end) infinite;
+  }
+  @keyframes ledBlink {
+    50%,
+    100% {
+      color: var(--led-off);
+      filter: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .voxel-led {
+      animation: none;
+    }
+  }
+
   /* CV dialog: JRPG window unfolds in hard steps, backdrop fades in */
   @keyframes windowUnfold {
     from {
@@ -350,4 +732,25 @@
       background-position: 200% 0;
     }
   }
+}
+
+/* Dark theme castle interiors: faint edge only, no inner line. Unlayered
+   so it beats the utilities. */
+.dark .pixel-frame {
+  box-shadow: none;
+}
+
+/* Dark room marquee: lit artwork glowing warm into the room */
+.dark .marquee {
+  background:
+    radial-gradient(ellipse 55% 160% at 50% 50%, rgb(255 181 71 / 0.22), transparent 70%),
+    linear-gradient(180deg, #221a36, #130f1e);
+  box-shadow:
+    inset 0 3px 0 #4a4652,
+    inset 0 4px 0 #77727f,
+    inset 0 -3px 0 #4a4652,
+    inset 0 -7px 0 var(--trim),
+    0 0 0 2px var(--color-btn-line),
+    0 6px 0 var(--color-btn-ground),
+    0 0 36px rgb(255 160 70 / 0.12);
 }

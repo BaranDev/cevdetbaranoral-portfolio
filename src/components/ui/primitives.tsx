@@ -27,11 +27,11 @@ export const Btn = ({
 }: BtnProps) => {
   const classes = `
     inline-flex items-center justify-center gap-1.5 px-[18px] py-2 cursor-pointer
-    text-meta font-semibold rounded-xl transition-all duration-100
+    text-meta font-semibold arcade-btn
     ${
       primary
-        ? "bg-primary text-white shadow-pixel-ring hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-pixel-pressed"
-        : "bg-background text-text shadow-pixel-ring hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-pixel-pressed"
+        ? "face-red"
+        : "face-white"
     }
     ${className}
   `;
@@ -62,13 +62,13 @@ export const Chips = ({ children }: { children: ReactNode }) => (
 );
 
 export const Chip = ({ children }: { children: ReactNode }) => (
-  <span className="bg-primary/10 text-primary px-2 py-[2px] rounded-xl text-label font-medium border border-primary/20">
+  <span className="bg-card-alt text-text px-2 py-[2px] rounded-[4px] text-label font-medium shadow-[inset_0_-1px_0_var(--lo),inset_0_1px_0_var(--hi)]">
     {children}
   </span>
 );
 
 export const Badge = ({ children }: { children: ReactNode }) => (
-  <span className="bg-primary/20 text-primary px-2 py-[1px] rounded-xl text-label font-semibold uppercase tracking-wider whitespace-nowrap">
+  <span className="bg-(--btn-red) text-white rounded-[4px] px-2 py-[1px] text-label font-semibold uppercase tracking-wider whitespace-nowrap shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-1px_0_rgb(0_0_0/0.25)]">
     {children}
   </span>
 );
@@ -80,12 +80,14 @@ export const SectionHeading = ({
   children: ReactNode;
   style?: CSSProperties;
 }) => (
-  <CastlePanel className="sticky top-3 z-10 mt-24 mb-8 mx-2 md:mx-6">
+  <CastlePanel className="sticky-heading sticky top-[calc(var(--topbar-h)+32px)] z-10 mt-24 mb-8 mx-2 md:mx-6">
+    {/* when stuck: hide page content showing through the battlement gaps */}
+    <div aria-hidden="true" className="sticky-fill absolute inset-x-0 bottom-full h-5 -z-10 bg-background" />
     <div
       className="bg-card pixel-frame text-center py-2.5 px-4"
       style={style}
     >
-      <h2 className="flex items-center justify-center gap-2.5 font-heading text-text text-section">
+      <h2 className="flex items-center justify-center gap-2.5 font-heading text-text text-section text-lift">
         {children}
       </h2>
     </div>

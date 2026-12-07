@@ -32,6 +32,13 @@ const ContactItem = ({
   </div>
 );
 
+/* each social link keeps one pushbutton colour across the site */
+const SOCIAL_FACE: Record<string, string> = {
+  GitHub: "face-black",
+  LinkedIn: "face-blue",
+  Website: "face-green",
+};
+
 const SocialButton = ({
   href,
   label,
@@ -46,7 +53,7 @@ const SocialButton = ({
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
-    className="w-11 h-11 p-0 rounded-full flex items-center justify-center text-[1.1rem] bg-background text-text shadow-neumorphic hover:animate-glow transition-all duration-300"
+    className={`arcade-btn arcade-btn-round ${SOCIAL_FACE[label]} [--btn-rest:6px] w-10 h-10 p-0 flex items-center justify-center`}
   >
     <Icon size={18} />
   </a>
@@ -59,7 +66,7 @@ const ContactSection = ({ personal }: { personal: Personal }) => (
     </SectionHeading>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
       <AnimatedItem>
-        <div className="p-8 bg-card rounded-xl shadow-neumorphic">
+        <div className="h-full p-8 bg-card rounded-xl shadow-neumorphic">
           <div className="flex flex-col gap-4">
             <ContactItem icon={Mail} label="Email">
               {personal.email}
@@ -86,8 +93,8 @@ const ContactSection = ({ personal }: { personal: Personal }) => (
         </div>
       </AnimatedItem>
       <AnimatedItem>
-        <div className="p-8 bg-card rounded-xl shadow-neumorphic text-center flex flex-col items-center justify-center gap-6">
-          <h3 className="font-heading text-primary m-0 text-title">
+        <div className="h-full p-8 bg-card rounded-xl shadow-neumorphic text-center flex flex-col items-center justify-center gap-6">
+          <h3 className="font-heading text-primary m-0 text-title text-lift">
             Ready to Build Together?
           </h3>
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">

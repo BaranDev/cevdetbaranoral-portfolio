@@ -95,34 +95,20 @@ const Header = () => {
   const mobilePrimary = NAV_SECTIONS.slice(0, 4);
   const mobileSecondary = NAV_SECTIONS.slice(4);
 
-  // Common classes
-  const navItemClasses = (active: boolean) => `
-    flex items-center rounded-xl transition-all duration-200 cursor-pointer border-none bg-transparent w-full
-    text-meta font-medium whitespace-nowrap relative
-    ${
-      active
-        ? "bg-primary/10 text-primary font-semibold"
-        : "text-secondary hover:bg-primary/5 hover:text-primary"
-    }
-    ${collapsed ? "justify-center px-0 gap-0 h-[44px]" : "px-3 gap-3 p-3"}
+  // Sidebar nav: one connected block of uniform keys (key-stack / key in
+  // index.css), lifted like the other buttons. The active key sits pressed
+  // in with its green LED lit.
+  const navItemClasses = `
+    key flex items-center cursor-pointer w-full text-label font-bold whitespace-nowrap
+    ${collapsed ? "flex-col justify-center gap-1 px-0 h-[46px]" : "px-3 gap-3 h-[42px]"}
   `;
-
-  // Active indicator line for desktop sidebar
-  const ActiveIndicator = () => (
-    <span
-      aria-hidden
-      className="absolute left-1 top-1/2 -translate-y-1/2 text-primary text-label leading-none"
-    >
-      ▸
-    </span>
-  );
 
   return (
     <>
       {/* Desktop sidebar */}
       <nav
         className={`
-          hidden md:flex fixed top-3 left-3 bottom-3 flex-col bg-card pixel-frame z-[100] transition-[width] duration-300 overflow-hidden
+          hidden md:flex fixed top-3 left-3 bottom-3 flex-col bg-card rounded-xl shadow-neumorphic t-molding z-[100] transition-[width] duration-300 overflow-hidden
           ${collapsed ? "w-[64px]" : "w-[220px]"}
         `}
       >
@@ -158,26 +144,40 @@ const Header = () => {
         </div>
 
         {/* Middle: Navigation Items */}
-        <div className="flex-1 p-3 flex flex-col gap-1.5 overflow-y-auto overflow-x-hidden scrollbar-thin">
+        <div className={`flex-1 pb-4 overflow-y-auto overflow-x-hidden scrollbar-thin ${collapsed ? "px-1 pt-3" : "p-3"}`}>
+          <div className={`key-stack mt-1 mb-3 ${collapsed ? "" : "mx-1 rounded-md"}`}>
           {NAV_SECTIONS.map((s) => {
             const isActive = isHome && activeSection === s.id;
             return (
               <button
                 key={s.id}
-                className={navItemClasses(isActive)}
+                className={navItemClasses}
+                aria-current={isActive || undefined}
                 onClick={() => handleNav(s.id)}
                 title={collapsed ? s.label : ""}
               >
-                {isActive && <ActiveIndicator />}
                 <s.icon size={18} className="shrink-0" />
                 <span
-                  className={`transition-opacity duration-200 ${collapsed ? "opacity-0 w-0 overflow-hidden" : "opacity-100"}`}
+                  className={`transition-opacity duration-200 ${collapsed ? "opacity-0 w-0 h-0 overflow-hidden" : "opacity-100"}`}
                 >
                   {s.label}
                 </span>
+                {/* green status LED: lit on the active section (both rooms);
+                    collapsed, it sits centred above the icon */}
+                <span
+                  aria-hidden="true"
+                  className={`rounded-full shrink-0 ${collapsed ? "order-first w-1.5 h-1.5" : "ml-auto w-2 h-2"}`}
+                  style={{
+                    background: isActive ? "#45e36b" : "#1d4a2a",
+                    boxShadow: isActive
+                      ? "0 0 6px #45e36b, inset 0 -1px 0 rgb(0 0 0 / 0.3)"
+                      : "inset 0 1px 1px rgb(0 0 0 / 0.6)",
+                  }}
+                />
               </button>
             );
           })}
+          </div>
         </div>
 
         {/* Bottom: Theme Toggle */}
@@ -186,7 +186,7 @@ const Header = () => {
             className={`my-1.5 border-t border-primary/10 ${collapsed ? "mx-2" : "mx-3"}`}
           />
           <div
-            className={`flex items-center gap-2.5 p-1.5 ${collapsed ? "justify-center flex-col" : "justify-between"}`}
+            className="flex items-center justify-center px-2 pb-3 pt-1"
           >
             <ThemeToggle collapsed={collapsed} />
           </div>
@@ -225,18 +225,18 @@ const Header = () => {
 
       {/* Mobile "more" drawer */}
       {moreOpen && (
-        <div className="fixed bottom-[64px] left-2 right-2 bg-card pixel-frame p-3 z-[101] flex flex-wrap gap-2 justify-center pb-[calc(12px+env(safe-area-inset-bottom))]">
+        <div className="fixed bottom-[64px] left-2 right-2 bg-card rounded-xl shadow-neumorphic p-3 z-[101] flex flex-wrap gap-2 justify-center pb-[calc(12px+env(safe-area-inset-bottom))]">
           {mobileSecondary.map((s) => {
             const isActive = isHome && activeSection === s.id;
             return (
               <button
                 key={s.id}
                 className={`
-                  flex items-center gap-2 px-4 py-2.5 rounded-xl border border-primary/10 text-meta cursor-pointer transition-all duration-200
+                  arcade-btn [--btn-rest:6px] flex items-center gap-2 px-4 py-2.5 text-meta cursor-pointer
                   ${
                     isActive
-                      ? "bg-primary/15 text-primary border-primary/20"
-                      : "bg-primary/5 text-secondary hover:bg-primary/15"
+                      ? "face-red"
+                      : "face-blue"
                   }
                 `}
                 onClick={() => handleNav(s.id)}
@@ -251,7 +251,7 @@ const Header = () => {
               setMoreOpen(false);
               setShowCVModal(true);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-primary/10 text-meta bg-primary/5 text-text hover:bg-primary/15 transition-all duration-200 cursor-pointer"
+            className="arcade-btn face-yellow [--btn-rest:6px] flex items-center gap-2 px-4 py-2.5 text-meta cursor-pointer"
           >
             <Download size={16} /> CV
           </button>
@@ -264,10 +264,6 @@ const Header = () => {
         onClose={() => setShowCVModal(false)}
       />
 
-      {/* Mobile Fixed Theme Toggle */}
-      <div className="md:hidden fixed top-2.5 right-2.5 z-[1000]">
-        <ThemeToggle collapsed={true} />
-      </div>
     </>
   );
 };

@@ -66,7 +66,7 @@ const CVDownloadModal = ({ isOpen, onClose }: CVDownloadModalProps) => {
         motion-safe:backdrop:animate-[backdropFade_160ms_ease-out]
       "
     >
-      <div className="bg-card pixel-frame w-[min(340px,calc(100vw-32px))]">
+      <div className="bg-card rounded-xl shadow-neumorphic w-[min(340px,calc(100vw-32px))]">
         <div className="flex items-center justify-between gap-4 pl-4 pr-2 pt-2.5 pb-2">
           <h2 id={titleId} className="font-heading text-title text-text">
             Download CV
