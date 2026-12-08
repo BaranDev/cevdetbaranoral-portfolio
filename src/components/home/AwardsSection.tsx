@@ -13,7 +13,7 @@ const AwardsSection = ({
     <SectionHeading>
       <Award size={22} /> Awards & Certifications
     </SectionHeading>
-    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] auto-rows-fr gap-2 mt-4">
+    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] sm:auto-rows-fr gap-2 mt-4">
       {awards.map((award) => (
         <AnimatedItem key={award}>
           <div className="h-full px-4 py-2 text-meta flex items-center gap-2 bg-card shadow-neumorphic">

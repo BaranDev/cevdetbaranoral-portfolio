@@ -9,7 +9,7 @@ import AwardsSection from "../components/home/AwardsSection";
 import ContactSection from "../components/home/ContactSection";
 
 const Home = () => (
-  <div className="w-full max-w-[1100px] mx-auto px-8 md:px-8">
+  <div className="w-full max-w-[1100px] mx-auto px-3 md:px-8">
     <HeroSection personal={portfolioData.personal} />
     <StatsSection quickStats={portfolioData.personal.quickStats} />
     <ExperienceSection experience={portfolioData.experience} />

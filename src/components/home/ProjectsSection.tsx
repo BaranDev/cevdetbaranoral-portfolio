@@ -25,7 +25,7 @@ const ProjectLink = ({
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className={`arcade-btn ${face} [--btn-rest:6px] inline-flex items-center gap-1 text-label font-bold px-2.5 py-1.5`}
+    className={`arcade-btn ${face} [--btn-rest:6px] inline-flex items-center gap-1 whitespace-nowrap text-label font-bold px-2 md:px-2.5 py-1.5`}
   >
     {children}
   </a>
@@ -34,10 +34,10 @@ const ProjectLink = ({
 /* A project as a mini arcade cabinet, top to bottom: backlit marquee
    (title + status), CRT screen (award + metrics as scores), cabinet body
    (description + tech stickers), control deck (link buttons). */
-const ProjectCard = ({ project }: { project: Project }) => {
+const ProjectCard = ({ project, className }: { project: Project; className?: string }) => {
   const hasLinks = project.media?.demo || project.media?.mock_demo || project.repo;
   return (
-    <AnimatedItem>
+    <AnimatedItem className={className}>
       <article
         className="h-full flex flex-col overflow-hidden bg-card shadow-neumorphic transition-transform duration-200 hover:-translate-y-1"
         aria-label={project.title}
@@ -83,7 +83,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
         </div>
 
         {hasLinks && (
-          <div className="control-deck mx-2 mb-1 mt-auto rounded-md px-4 pt-3 pb-4 flex flex-wrap gap-3">
+          <div className="control-deck mx-2 mb-1 mt-auto rounded-md px-2 md:px-4 pt-3 pb-4 flex flex-wrap gap-1.5 md:gap-3">
             {project.media?.demo && (
               <ProjectLink href={project.media.demo} face="face-green">
                 <ExternalLink size={12} /> Live Site
@@ -106,11 +106,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
   );
 };
 
-const ProjectGrid = ({ children }: { children: ReactNode }) => (
-  <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] auto-rows-fr gap-4 mt-4">
-    {children}
-  </div>
-);
+const GRID = "md:grid md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] md:auto-rows-fr gap-4 mt-4";
+
+/* phones: one swipeable row (next card peeks in), cards keep their own height */
+const RAIL =
+  "flex items-start overflow-x-auto snap-x snap-mandatory -mx-3 px-3 scroll-px-3 pt-1 pb-4 [scrollbar-width:none] md:items-stretch md:overflow-visible md:mx-0 md:px-0 md:pt-0 md:pb-0";
+const RAIL_ITEM = "w-[85%] shrink-0 snap-start md:w-auto";
 
 const ProjectsSection = ({ projects }: { projects: Project[] }) => {
   const featured = projects.filter((p) => p.priority === "featured");
@@ -121,22 +122,25 @@ const ProjectsSection = ({ projects }: { projects: Project[] }) => {
       <SectionHeading>
         <FolderGit2 size={22} /> Featured Projects
       </SectionHeading>
-      <ProjectGrid>
+      <div className={`grid grid-cols-1 ${GRID}`}>
         {featured.map((p) => (
           <ProjectCard key={p.id} project={p} />
         ))}
-      </ProjectGrid>
+      </div>
 
       {other.length > 0 && (
         <>
           <h3 className="flex items-center justify-center gap-2 font-heading text-secondary text-title mt-8 mb-2 text-center">
             <LayoutGrid size={16} /> Other Work
           </h3>
-          <ProjectGrid>
+          <p className="md:hidden m-0 text-center text-label uppercase tracking-wider text-secondary">
+            Swipe for more →
+          </p>
+          <div className={`${RAIL} ${GRID}`}>
             {other.map((p) => (
-              <ProjectCard key={p.id} project={p} />
+              <ProjectCard key={p.id} project={p} className={RAIL_ITEM} />
             ))}
-          </ProjectGrid>
+          </div>
         </>
       )}
     </AnimatedSection>
