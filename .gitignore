@@ -31,3 +31,6 @@ prompts_for_background.md
 
 # Local Playwright screenshot tooling (not part of the site)
 .shots/
+
+# python bytecode from the asset generators
+__pycache__/
