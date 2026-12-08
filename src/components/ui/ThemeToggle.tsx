@@ -1,62 +1,83 @@
+import { useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
-import { Sun, Moon } from "lucide-react";
 
 interface ThemeToggleProps {
   collapsed?: boolean;
+  className?: string;
 }
 
-const ThemeToggle = ({ collapsed = false }: ThemeToggleProps) => {
+/* Voxel panel-mount toggle, static layers from scripts/voxel_build.py
+   (public/voxel/switch-{full|mini}-*.svg, one shared viewBox): a base
+   (brushed plate, beveled frame, slotted screws, recessed label windows,
+   lamp bezels, washer + hex nut) with overlays stacked on it: the lit lamp
+   (warm = light, cool = dark) and the lever for the current state. On a
+   flip the "mid" lever (pointing at you) shows for one step, so the knob
+   visibly swings across. */
+const SIZES = {
+  // box: asset size; plateX / plateW: the plate's front face inside the box;
+  // windows: the recessed label windows (x, y, w, h) in box px
+  full: { w: 174, h: 51, plateX: 2, plateW: 168, windows: [[24, 29, 44, 14], [108, 29, 44, 14]] },
+  mini: { w: 44, h: 35, plateX: 8, plateW: 32, windows: [] },
+} as const;
+
+const ThemeToggle = ({ collapsed = false, className = "" }: ThemeToggleProps) => {
   const { isDarkMode, toggleTheme } = useTheme();
+  const [flips, setFlips] = useState(0);
+  const size = collapsed ? "mini" : "full";
+  const s = SIZES[size];
+  const state = isDarkMode ? "dark" : "light";
+  const layer = (part: string, cls = "") => (
+    <img
+      src={`/voxel/switch-${size}-${part}.svg`}
+      alt=""
+      width={s.w}
+      height={s.h}
+      className={`absolute inset-0 ${cls}`}
+    />
+  );
+  const flip = () => {
+    setFlips((n) => n + 1);
+    toggleTheme();
+  };
 
-  const containerClasses = `
-    flex items-center justify-center overflow-hidden rounded-xl bg-card transition-all duration-300
-    border border-primary/15 shadow-md hover:shadow-lg hover:border-primary/25 relative
-    ${collapsed ? "w-10 h-10 rounded-full p-0 cursor-pointer" : "w-full min-h-[40px] p-0 flex-row"}
-  `;
-
-  const btnClasses = `
-    w-full flex-1 border-none bg-transparent flex items-center justify-center gap-2 cursor-pointer py-3 transition-all duration-200
-    hover:bg-primary/10 hover:opacity-100 disabled:opacity-50
-  `;
-
-  // If sidebar is collapsed, show minimal round toggle
-  if (collapsed) {
-    return (
-      <div
-        className={containerClasses}
-        onClick={toggleTheme}
-        title="Toggle Theme"
-      >
-        <button className="w-full h-full flex items-center justify-center border-none bg-transparent text-primary hover:text-accent cursor-pointer">
-          {isDarkMode ? <Moon size={18} /> : <Sun size={18} />}
-        </button>
-      </div>
-    );
-  }
-
-  // Expanded sidebar: Vertical split toggle with divider
   return (
-    <div className={containerClasses}>
-      {/* Day Mode Button (Top) */}
-      <button
-        className={`${btnClasses} ${!isDarkMode ? "bg-primary/15 text-primary opacity-100" : "text-text opacity-50"}`}
-        onClick={() => isDarkMode && toggleTheme()}
-        title="Switch to Light Mode"
-      >
-        <Sun size={18} />
-      </button>
-
-      <div className="h-[60%] w-[1px] bg-text/15 my-0.5" />
-
-      {/* Night Mode Button (Bottom) */}
-      <button
-        className={`${btnClasses} ${isDarkMode ? "bg-primary/15 text-primary opacity-100" : "text-text opacity-50"}`}
-        onClick={() => !isDarkMode && toggleTheme()}
-        title="Switch to Dark Mode"
-      >
-        <Moon size={18} />
-      </button>
-    </div>
+    <button
+      role="switch"
+      aria-checked={isDarkMode}
+      aria-label="Dark mode"
+      title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={flip}
+      className={`relative shrink-0 cursor-pointer ${className}`}
+      // the button is the plate; the box (with the knob) may stick out
+      style={{ width: s.plateW, height: s.h }}
+    >
+      <span aria-hidden="true" className="absolute top-0" style={{ left: -s.plateX, width: s.w, height: s.h }}>
+        {layer("base")}
+        {layer("lamp-warm", isDarkMode ? "opacity-0" : "")}
+        {layer("lamp-cool", isDarkMode ? "" : "opacity-0")}
+        {layer("lever-light", state === "light" ? "" : "opacity-0")}
+        {layer("lever-dark", state === "dark" ? "" : "opacity-0")}
+        <img
+          key={flips}
+          src={`/voxel/switch-${size}-lever-mid.svg`}
+          alt=""
+          width={s.w}
+          height={s.h}
+          className={`absolute inset-0 opacity-0 ${flips ? "switch-mid" : ""}`}
+        />
+        {s.windows.map(([x, y, w, h], i) => (
+          <span
+            key={i}
+            className={`absolute flex items-center justify-center text-label font-semibold leading-none text-[#2f333d] [text-shadow:0_1px_0_rgb(255_255_255/0.35)] ${
+              (i === 0) === isDarkMode ? "opacity-50" : ""
+            }`}
+            style={{ left: x, top: y, width: w, height: h }}
+          >
+            {i === 0 ? "Light" : "Dark"}
+          </span>
+        ))}
+      </span>
+    </button>
   );
 };
 

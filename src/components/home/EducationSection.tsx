@@ -8,17 +8,17 @@ const EducationSection = ({ education }: { education: Education[] }) => (
     <SectionHeading>
       <GraduationCap size={22} /> Education
     </SectionHeading>
-    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4 mt-4">
+    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] auto-rows-fr gap-4 mt-4">
       {education.map((edu) => (
         <AnimatedItem key={edu.degree}>
-          <div className="p-4 bg-card rounded-xl shadow-neumorphic">
-            <h3 className="font-heading text-primary m-0 mb-0.5 text-[0.9rem] font-semibold">
+          <div className="h-full p-4 bg-card shadow-neumorphic">
+            <h3 className="font-heading text-primary m-0 mb-0.5 text-title text-lift">
               {edu.degree}
             </h3>
-            <div className="text-[0.78rem] text-secondary mb-1">
+            <div className="text-meta text-secondary mb-1">
               {edu.school} · {edu.duration}
             </div>
-            <div className="text-[0.75rem] text-accent font-medium flex flex-wrap gap-1.5 items-center">
+            <div className="text-meta text-accent font-medium flex flex-wrap gap-1.5 items-center">
               <span>GPA: {edu.gpa}</span>
               <span>·</span>
               <span>{edu.honors}</span>

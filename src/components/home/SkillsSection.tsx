@@ -35,15 +35,15 @@ const SkillsSection = ({
     <SectionHeading>
       <Zap size={22} /> Technical Skills
     </SectionHeading>
-    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2 mt-4">
+    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] auto-rows-fr gap-2 mt-4">
       {Object.entries(skills).map(([name, category]) => {
         const Icon = ICON_MAP[name] || Code2;
         return (
           <AnimatedItem key={name}>
-            <div className="p-4 bg-card rounded-xl shadow-neumorphic">
+            <div className="h-full p-4 bg-card shadow-neumorphic">
               <div className="flex items-center gap-2 mb-2">
                 <Icon size={18} className="text-primary" />
-                <h4 className="font-heading m-0 text-primary text-[0.85rem] font-semibold">
+                <h4 className="font-heading m-0 text-primary text-title text-lift">
                   {name}
                 </h4>
               </div>

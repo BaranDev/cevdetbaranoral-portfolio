@@ -1,3 +1,4 @@
+import { Crt } from "../ui/Crt";
 import {
   FolderGit2,
   LayoutGrid,
@@ -13,85 +14,100 @@ import type { ReactNode } from "react";
 
 const ProjectLink = ({
   href,
+  face,
   children,
 }: {
   href: string;
+  face: string; // face-* utility (pushbutton colour)
   children: ReactNode;
 }) => (
   <a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-primary px-2.5 py-1 rounded border border-primary/30 transition-all duration-200 hover:bg-primary/15 hover:-translate-y-[1px]"
+    className={`arcade-btn ${face} [--btn-rest:6px] inline-flex items-center gap-1 text-label font-bold px-2.5 py-1.5`}
   >
     {children}
   </a>
 );
 
-const ProjectCard = ({ project }: { project: Project }) => (
-  <AnimatedItem>
-    <div
-      className="p-4 bg-card rounded-xl shadow-neumorphic transition-all duration-300 hover:-translate-y-1 hover:animate-glow"
-      aria-label={project.title}
-    >
-      <div className="flex items-center justify-between mb-1">
-        <h3 className="font-heading text-text m-0 text-[0.95rem] font-semibold">
-          {project.title}
-        </h3>
-        <Badge>{project.status}</Badge>
-      </div>
-      {project.award && (
-        <div className="text-[0.75rem] text-accent font-semibold mb-1.5 flex items-center gap-1">
-          <Trophy size={13} />
-          {project.award}
+/* A project as a mini arcade cabinet, top to bottom: backlit marquee
+   (title + status), CRT screen (award + metrics as scores), cabinet body
+   (description + tech stickers), control deck (link buttons). */
+const ProjectCard = ({ project }: { project: Project }) => {
+  const hasLinks = project.media?.demo || project.media?.mock_demo || project.repo;
+  return (
+    <AnimatedItem>
+      <article
+        className="h-full flex flex-col overflow-hidden bg-card shadow-neumorphic transition-transform duration-200 hover:-translate-y-1"
+        aria-label={project.title}
+      >
+        <header className="marquee mx-2 mt-1 rounded-md px-4 pt-3 pb-4 flex items-start justify-between gap-2">
+          <h3 className="font-heading text-text m-0 text-title text-lift">
+            {project.title}
+          </h3>
+          <Badge>{project.status}</Badge>
+        </header>
+
+        <Crt className="mx-3 mt-3 px-6 py-3">
+          {project.award && (
+            <p className="m-0 mb-2 text-label font-bold uppercase tracking-wider crt-label flex items-center gap-1.5">
+              <Trophy size={12} />
+              {project.award}
+            </p>
+          )}
+          <dl className="m-0 flex flex-wrap gap-x-5 gap-y-1">
+            {project.impact.metrics.map((m) => (
+              <div key={m.label} className="flex flex-col-reverse">
+                <dt className="text-label uppercase tracking-wider crt-dim">
+                  {m.label}
+                </dt>
+                <dd className="m-0 text-body font-bold phosphor">{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Crt>
+
+        <div className="px-4 pt-3 pb-3">
+          <p className="text-body text-text leading-relaxed m-0 mb-3">
+            {project.description}
+          </p>
+          <Chips>
+            {Object.values(project.technologies)
+              .flat()
+              .slice(0, 5)
+              .map((tech) => (
+                <Chip key={tech}>{tech}</Chip>
+              ))}
+          </Chips>
         </div>
-      )}
-      <p className="text-[0.8rem] text-text leading-relaxed my-1 mb-2">
-        {project.description}
-      </p>
-      <div className="flex gap-2 my-2 flex-wrap">
-        {project.impact.metrics.map((m) => (
-          <div key={m.label} className="text-center min-w-[70px]">
-            <div className="text-[0.85rem] font-bold text-primary font-heading">
-              {m.value}
-            </div>
-            <div className="text-[0.6rem] text-secondary uppercase">
-              {m.label}
-            </div>
+
+        {hasLinks && (
+          <div className="control-deck mx-2 mb-1 mt-auto rounded-md px-4 pt-3 pb-4 flex flex-wrap gap-3">
+            {project.media?.demo && (
+              <ProjectLink href={project.media.demo} face="face-green">
+                <ExternalLink size={12} /> Live Site
+              </ProjectLink>
+            )}
+            {project.media?.mock_demo && (
+              <ProjectLink href={project.media.mock_demo} face="face-yellow">
+                <Zap size={12} /> Live Board Demo
+              </ProjectLink>
+            )}
+            {project.repo && (
+              <ProjectLink href={project.repo} face="face-white">
+                <Github size={12} /> Source
+              </ProjectLink>
+            )}
           </div>
-        ))}
-      </div>
-      <Chips>
-        {Object.values(project.technologies)
-          .flat()
-          .slice(0, 5)
-          .map((tech) => (
-            <Chip key={tech}>{tech}</Chip>
-          ))}
-      </Chips>
-      <div className="flex gap-1.5 mt-2">
-        {project.media?.demo && (
-          <ProjectLink href={project.media.demo}>
-            <ExternalLink size={12} /> Live Site
-          </ProjectLink>
         )}
-        {project.media?.mock_demo && (
-          <ProjectLink href={project.media.mock_demo}>
-            <Zap size={12} /> Live Board Demo
-          </ProjectLink>
-        )}
-        {project.repo && (
-          <ProjectLink href={project.repo}>
-            <Github size={12} /> Source
-          </ProjectLink>
-        )}
-      </div>
-    </div>
-  </AnimatedItem>
-);
+      </article>
+    </AnimatedItem>
+  );
+};
 
 const ProjectGrid = ({ children }: { children: ReactNode }) => (
-  <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4 mt-4">
+  <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] auto-rows-fr gap-4 mt-4">
     {children}
   </div>
 );
@@ -113,8 +129,8 @@ const ProjectsSection = ({ projects }: { projects: Project[] }) => {
 
       {other.length > 0 && (
         <>
-          <h3 className="flex items-center justify-center gap-2 font-heading text-secondary text-[1.05rem] font-semibold tracking-tight mt-8 mb-2 text-center">
-            <LayoutGrid size={16} /> More Projects
+          <h3 className="flex items-center justify-center gap-2 font-heading text-secondary text-title mt-8 mb-2 text-center">
+            <LayoutGrid size={16} /> Other Work
           </h3>
           <ProjectGrid>
             {other.map((p) => (
