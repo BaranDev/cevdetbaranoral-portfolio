@@ -1,0 +1,163 @@
+{
+ "harbour": {
+  "w": 166,
+  "h": 74,
+  "scale": 2,
+  "lights": [
+   {
+    "at": [
+     70,
+     -1
+    ],
+    "color": "red",
+    "dur": 1.6,
+    "delay": 0.0
+   },
+   {
+    "at": [
+     142,
+     20
+    ],
+    "color": "yellow",
+    "dur": 2.0,
+    "delay": 0.0
+   }
+  ],
+  "smoke": [],
+  "sprites": [],
+  "boat": true
+ },
+ "campus": {
+  "w": 120,
+  "h": 74,
+  "scale": 2,
+  "lights": [],
+  "smoke": [],
+  "sprites": [
+   {
+    "name": "flag",
+    "dur": 0.9
+   }
+  ],
+  "boat": false
+ },
+ "library": {
+  "w": 144,
+  "h": 50,
+  "scale": 2,
+  "lights": [
+   {
+    "at": [
+     104,
+     25
+    ],
+    "color": "green",
+    "dur": 0.8,
+    "delay": 0.0
+   },
+   {
+    "at": [
+     106,
+     27
+    ],
+    "color": "amber",
+    "dur": 0.8,
+    "delay": 0.3
+   },
+   {
+    "at": [
+     108,
+     25
+    ],
+    "color": "green",
+    "dur": 0.8,
+    "delay": 0.7
+   },
+   {
+    "at": [
+     110,
+     29
+    ],
+    "color": "green",
+    "dur": 0.8,
+    "delay": 0.2
+   },
+   {
+    "at": [
+     106,
+     31
+    ],
+    "color": "amber",
+    "dur": 0.8,
+    "delay": 0.9
+   },
+   {
+    "at": [
+     110,
+     25
+    ],
+    "color": "green",
+    "dur": 0.8,
+    "delay": 0.5
+   }
+  ],
+  "smoke": [],
+  "sprites": [],
+  "boat": false
+ },
+ "radar": {
+  "w": 144,
+  "h": 62,
+  "scale": 2,
+  "lights": [
+   {
+    "at": [
+     132,
+     -1
+    ],
+    "color": "red",
+    "dur": 1.4,
+    "delay": 0.0
+   }
+  ],
+  "smoke": [],
+  "sprites": [
+   {
+    "name": "dish",
+    "dur": 1.6
+   }
+  ],
+  "boat": false
+ },
+ "farm": {
+  "w": 148,
+  "h": 65,
+  "scale": 2,
+  "lights": [
+   {
+    "at": [
+     84,
+     -1
+    ],
+    "color": "green",
+    "dur": 1.0,
+    "delay": 0.0
+   }
+  ],
+  "smoke": [
+   {
+    "at": [
+     48,
+     10
+    ]
+   }
+  ],
+  "sprites": [
+   {
+    "name": "rotor",
+    "dur": 0.8
+   }
+  ],
+  "boat": false
+ }
+}

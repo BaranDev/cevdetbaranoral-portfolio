@@ -1,12 +1,13 @@
 import type { MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Github, Linkedin, Globe, MapPin, Mail } from "lucide-react";
+import { Github, Globe, MapPin, Mail } from "lucide-react";
+import LinkedinSolid from "../ui/LinkedinSolid";
 
 const SOCIAL_LINKS = [
   { href: "https://github.com/BaranDev", icon: Github, label: "GitHub", face: "face-black" },
   {
     href: "https://linkedin.com/in/cevdetbaranoral",
-    icon: Linkedin,
+    icon: LinkedinSolid,
     label: "LinkedIn",
     face: "face-blue",
   },

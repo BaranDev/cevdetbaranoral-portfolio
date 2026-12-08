@@ -40,7 +40,7 @@ const SkillsSection = ({
         const Icon = ICON_MAP[name] || Code2;
         return (
           <AnimatedItem key={name}>
-            <div className="h-full p-4 bg-card rounded-xl shadow-neumorphic">
+            <div className="h-full p-4 bg-card shadow-neumorphic">
               <div className="flex items-center gap-2 mb-2">
                 <Icon size={18} className="text-primary" />
                 <h4 className="font-heading m-0 text-primary text-title text-lift">

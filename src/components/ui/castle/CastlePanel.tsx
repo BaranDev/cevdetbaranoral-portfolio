@@ -1,11 +1,13 @@
-import { useId } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import Tower from "./Tower";
 import Wall from "./Wall";
 import {
+  TOWER_W,
+  TOWER_BODY_X,
+  TOWER_BODY_W,
   TOWER_RAISE,
   TOWER_OVERHANG,
-  WALL_RAISE,
+  WALL_H,
   WALL_INSET,
   PLINTH_H,
   PLINTH_DROP,
@@ -31,34 +33,43 @@ const CastlePanel = ({
   children: ReactNode;
   className?: string;
 }) => {
-  const wallId = useId();
-
   return (
     <div className={`relative ${className}`}>
+      {/* left tower first: the wall is painted over its receding side */}
+      <Tower style={{ ...towerStyle, left: -(TOWER_OVERHANG + TOWER_BODY_X) }} />
       {/* curtain wall along the top, flush with the crown bodies */}
       <Wall
-        id={wallId}
-        style={{ top: -WALL_RAISE, left: WALL_INSET, right: WALL_INSET }}
+        style={{ top: -WALL_H, left: WALL_INSET, right: WALL_INSET }}
       />
 
-      {/* corner towers: crown + solid full-height body, one svg each */}
-      <Tower style={{ ...towerStyle, left: -TOWER_OVERHANG }} />
-      <Tower style={{ ...towerStyle, right: -TOWER_OVERHANG }} />
+      {/* right tower over the wall end; each tower's body front sits
+          TOWER_OVERHANG px past the panel edge */}
+      <Tower
+        style={{
+          ...towerStyle,
+          right: -(TOWER_OVERHANG + TOWER_W - TOWER_BODY_X - TOWER_BODY_W),
+        }}
+      />
 
-      {/* stepped plinth, flush with the crown crenellations */}
+      {/* stepped plinth: two protruding slabs in front of the panel bottom */}
       <div
         aria-hidden
-        className="absolute left-1 right-1 bg-outline"
-        style={{ bottom: -(PLINTH_DROP - PLINTH_H + 1), height: PLINTH_H }}
+        className="absolute left-0 right-0"
+        style={{
+          bottom: -2,
+          height: PLINTH_H,
+          background: "var(--vx-plinth) repeat-x",
+        }}
       />
       <div
         aria-hidden
-        className="absolute bg-outline"
+        className="absolute"
         style={{
           bottom: -PLINTH_DROP,
           left: -PLINTH_OVERHANG,
           right: -PLINTH_OVERHANG,
           height: PLINTH_H,
+          background: "var(--vx-plinth) repeat-x",
         }}
       />
 

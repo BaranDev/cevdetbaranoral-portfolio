@@ -31,6 +31,18 @@ const NAV_SECTIONS: NavSection[] = [
   { id: "contact", label: "Contact", icon: Mail },
 ];
 
+/* green status LED on a nav key: lit when that key is active */
+const KeyLed = ({ on }: { on: boolean }) => (
+  <span
+    aria-hidden="true"
+    className="w-1.5 h-1.5 rounded-full shrink-0"
+    style={{
+      background: on ? "#45e36b" : "#1d4a2a",
+      boxShadow: on ? "0 0 6px #45e36b, inset 0 -1px 0 rgb(0 0 0 / 0.3)" : "inset 0 1px 1px rgb(0 0 0 / 0.6)",
+    }}
+  />
+);
+
 /* ── Component ───────────────────────────────── */
 const Header = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -103,12 +115,16 @@ const Header = () => {
     ${collapsed ? "flex-col justify-center gap-1 px-0 h-[46px]" : "px-3 gap-3 h-[42px]"}
   `;
 
+  // Mobile bottom bar key: label in normal case so "Experience" fits
+  const mobileKey =
+    "key flex-1 min-w-0 h-[54px] flex flex-col items-center justify-center gap-1 px-0 cursor-pointer normal-case tracking-normal font-semibold";
+
   return (
     <>
       {/* Desktop sidebar */}
       <nav
         className={`
-          hidden md:flex fixed top-3 left-3 bottom-3 flex-col bg-card rounded-xl shadow-neumorphic t-molding z-[100] transition-[width] duration-300 overflow-hidden
+          hidden md:flex fixed top-3 left-3 bottom-3 flex-col bg-card shadow-neumorphic z-[100] transition-[width] duration-300 overflow-hidden
           ${collapsed ? "w-[64px]" : "w-[220px]"}
         `}
       >
@@ -145,7 +161,7 @@ const Header = () => {
 
         {/* Middle: Navigation Items */}
         <div className={`flex-1 pb-4 overflow-y-auto overflow-x-hidden scrollbar-thin ${collapsed ? "px-1 pt-3" : "p-3"}`}>
-          <div className={`key-stack mt-1 mb-3 ${collapsed ? "" : "mx-1 rounded-md"}`}>
+          <div className={`key-stack mt-1 mb-3 rounded-md ${collapsed ? "" : "mx-1"}`}>
           {NAV_SECTIONS.map((s) => {
             const isActive = isHome && activeSection === s.id;
             return (
@@ -193,39 +209,40 @@ const Header = () => {
         </div>
       </nav>
 
-      {/* Mobile bottom bar */}
-      <nav className="md:hidden flex fixed bottom-0 left-0 right-0 h-[60px] bg-card/95 backdrop-blur-md border-t border-primary/20 z-[100] items-center justify-around px-1 pb-[env(safe-area-inset-bottom)]">
+      {/* Mobile bottom bar: the sidebar's connected key block, laid out as a
+          row and floating above the bottom edge; the active key sits
+          pressed in with its green LED lit */}
+      <nav className="md:hidden fixed left-2 right-2 bottom-[calc(14px+env(safe-area-inset-bottom))] z-[100] key-stack key-row rounded-md">
         {mobilePrimary.map((s) => {
           const isActive = isHome && activeSection === s.id;
           return (
             <button
               key={s.id}
-              className={`
-                flex flex-col items-center gap-0.5 py-1 px-0 bg-transparent border-none flex-1 min-w-0 cursor-pointer transition-colors duration-200
-                ${isActive ? "text-primary" : "text-secondary hover:text-primary"}
-              `}
+              aria-current={isActive || undefined}
+              className={mobileKey}
               onClick={() => handleNav(s.id)}
             >
-              <s.icon size={18} />
-              <span className="text-label">{s.label}</span>
+              <KeyLed on={isActive} />
+              <s.icon size={17} />
+              <span className="text-label leading-none">{s.label}</span>
             </button>
           );
         })}
         <button
-          className={`
-            flex flex-col items-center gap-0.5 py-1 px-0 bg-transparent border-none flex-1 min-w-0 cursor-pointer transition-colors duration-200
-            ${moreOpen ? "text-primary" : "text-secondary hover:text-primary"}
-          `}
+          aria-current={moreOpen || undefined}
+          aria-expanded={moreOpen}
+          className={mobileKey}
           onClick={() => setMoreOpen((o) => !o)}
         >
-          {moreOpen ? <X size={18} /> : <Menu size={18} />}
-          <span className="text-label">More</span>
+          <KeyLed on={moreOpen} />
+          {moreOpen ? <X size={17} /> : <Menu size={17} />}
+          <span className="text-label leading-none">More</span>
         </button>
       </nav>
 
       {/* Mobile "more" drawer */}
       {moreOpen && (
-        <div className="fixed bottom-[64px] left-2 right-2 bg-card rounded-xl shadow-neumorphic p-3 z-[101] flex flex-wrap gap-2 justify-center pb-[calc(12px+env(safe-area-inset-bottom))]">
+        <div className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] left-2 right-2 bg-card shadow-neumorphic p-3 z-[101] flex flex-wrap gap-2 justify-center pb-[calc(12px+env(safe-area-inset-bottom))]">
           {mobileSecondary.map((s) => {
             const isActive = isHome && activeSection === s.id;
             return (

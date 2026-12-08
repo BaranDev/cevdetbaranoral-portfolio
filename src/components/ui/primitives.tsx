@@ -80,9 +80,7 @@ export const SectionHeading = ({
   children: ReactNode;
   style?: CSSProperties;
 }) => (
-  <CastlePanel className="sticky-heading sticky top-[calc(var(--topbar-h)+32px)] z-10 mt-24 mb-8 mx-2 md:mx-6">
-    {/* when stuck: hide page content showing through the battlement gaps */}
-    <div aria-hidden="true" className="sticky-fill absolute inset-x-0 bottom-full h-5 -z-10 bg-background" />
+  <CastlePanel className="mt-24 mb-8 mx-2 md:mx-6">
     <div
       className="bg-card pixel-frame text-center py-2.5 px-4"
       style={style}
@@ -99,7 +97,7 @@ export const Card = ({
   className = "",
   ...props
 }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={`bg-card rounded-xl shadow-neumorphic ${className}`} {...props}>
+  <div className={`bg-card shadow-neumorphic ${className}`} {...props}>
     {children}
   </div>
 );

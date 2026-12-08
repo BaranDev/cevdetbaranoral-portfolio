@@ -110,6 +110,8 @@
   --btn-black: #26242c;
   --btn-ink: #1c1a22; /* label on yellow / white faces */
   --btn-neutral: var(--btn-white);
+  --key-hi-mix: 22%; /* sidebar key top highlight */
+  --key-line: 0.3;
   --btn-neutral-label: var(--btn-ink);
 
   --color-btn: var(--btn-white);
@@ -119,6 +121,22 @@
   --trim: #8cc63f; /* candy-cab lime stripe */
   --coin: #ff3b2f; /* coin-door price light */
   --phosphor: #ffb547; /* CRT amber */
+  /* isometric voxel castle assets (scripts/voxel_build.py), per room */
+  --vx-crown: url("/voxel/castle/crown-light.svg");
+  --vx-shaft: url("/voxel/castle/shaft-light.svg");
+  --vx-wall: url("/voxel/castle/wall-light.svg");
+  --vx-course: url("/voxel/castle/course-light.svg");
+  --vx-plinth: url("/voxel/castle/plinth-light.svg");
+  --vx-card: url("/voxel/card-light.svg");
+  /* overworld map (Experience): day */
+  --map-grass: url("/voxel/map-grass-light.svg");
+  --map-sea: url("/voxel/map-sea-light.svg");
+  --beach: #f2dfa0;
+  --beach-edge: #d4b870;
+  --path: #e8cf8f;
+  --path-edge: #b8975a;
+  --path-dot: #8a6a3a;
+  --cloud-a: 0.09;
   --led-on: #3fd75f;
   --led-off: #1f5a2c;
   --tint: 18%;
@@ -135,6 +153,7 @@
   --crt-glow-amber: none;
   --crt-glow-red: none;
   --crt-mask: 0.035;
+  --crt-static: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2796%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%271.1%27 numOctaves=%271%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0%27/%3E%3C/filter%3E%3Crect width=%2796%27 height=%2796%27 filter=%27url(%23n)%27 opacity=%270.12%27/%3E%3C/svg%3E");
   --crt-glare: 0.5;
   --crt-corner: 0.18;
   --hi: rgb(255 255 255 / 0.75); /* engraving: light lip */
@@ -194,7 +213,24 @@
   --color-frame-line: rgb(255 255 255 / 0.1);
   --trim: #d62f2f; /* red T-molding */
   --btn-neutral: var(--btn-black);
+  --key-hi-mix: 7%; /* softer on the dark keys */
+  --key-line: 0.08;
   --btn-neutral-label: #efeee8;
+  --vx-crown: url("/voxel/castle/crown-dark.svg");
+  --vx-shaft: url("/voxel/castle/shaft-dark.svg");
+  --vx-wall: url("/voxel/castle/wall-dark.svg");
+  --vx-course: url("/voxel/castle/course-dark.svg");
+  --vx-plinth: url("/voxel/castle/plinth-dark.svg");
+  --vx-card: url("/voxel/card-dark.svg");
+  /* overworld map: night */
+  --map-grass: url("/voxel/map-grass-dark.svg");
+  --map-sea: url("/voxel/map-sea-dark.svg");
+  --beach: #6a6040;
+  --beach-edge: #4d452e;
+  --path: #8a7a58;
+  --path-edge: #5a4c34;
+  --path-dot: #3e3424;
+  --cloud-a: 0.18;
   --led-on: #5dff7a;
   --led-off: #1b4026;
   --tint: 10%;
@@ -211,6 +247,7 @@
   --crt-glow-amber: 0 0 6px rgb(255 181 71 / 0.55);
   --crt-glow-red: 0 0 5px rgb(255 95 87 / 0.45);
   --crt-mask: 0.05;
+  --crt-static: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2796%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%271.1%27 numOctaves=%271%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0%27/%3E%3C/filter%3E%3Crect width=%2796%27 height=%2796%27 filter=%27url(%23n)%27 opacity=%270.18%27/%3E%3C/svg%3E");
   --crt-glare: 0.09;
   --crt-corner: 0.55;
   --hi: rgb(255 255 255 / 0.08);
@@ -250,29 +287,75 @@
   --btn-label: var(--btn-ink);
 }
 
-/* Castle interior panel (hero, section headings): square, the castle walls
-   frame it. Light: ink edge + butter inner line (the old gold line, in the
-   palette). Dark: a faint edge only (see the unlayered rule at the end). */
+/* Castle interior panel (hero, section headings): the flat front face of
+   the castle wall, a clean plastered surface the content is painted on.
+   The voxel wall sits on its top edge, towers on its sides and the plinth
+   on its bottom, so it has no frame of its own. */
 @utility pixel-frame {
   border: 8px solid transparent;
   background-clip: border-box;
-  outline: 2px solid var(--color-frame-line);
-  outline-offset: -2px;
-  box-shadow:
-    inset 0 0 0 2px var(--trim),
-    0 6px 0 var(--color-btn-ground);
 }
 
-/* Floating panel: every card, the sidebar, drawers and dialogs. Same look
-   as the top bar: 2px edge + hard drop shadow; rounding comes from the
-   element's rounded-* class. The 8px transparent border is kept (and
-   painted) so existing spacing doesn't shift. */
+/* Floating panel: every card, the sidebar, drawers and dialogs, framed in
+   voxel cubes: a 9-slice border-image (public/voxel/card-*.svg,
+   scripts/voxel_build.py), one small cube per 8px along every edge, in the
+   8px border the cards always had. The card's background
+   shows through the gaps between cubes. Voxel edges are square. */
 @utility shadow-neumorphic {
   border: 8px solid transparent;
+  border-image: var(--vx-card) 8 / 8px repeat;
   background-clip: border-box;
+  border-radius: 0;
+  box-shadow: 0 6px 0 var(--color-btn-ground);
+}
+
+/* ── Overworld map (Experience): an island of grass tiles on a sea, ringed
+   by a beach; a dotted sand path links the level markers ── */
+@utility map-sea {
+  background: var(--map-sea) repeat;
+}
+@utility map-land {
+  background: var(--map-grass) repeat;
+  border-radius: 28px;
   box-shadow:
-    0 0 0 2px var(--color-frame-line),
-    0 6px 0 var(--color-btn-ground);
+    0 0 0 5px var(--beach),
+    0 0 0 7px var(--beach-edge);
+}
+@utility map-trail {
+  width: 14px;
+  background:
+    linear-gradient(var(--path-dot) 0 4px, transparent 4px) center top / 4px 12px repeat-y,
+    var(--path);
+  box-shadow:
+    inset 2px 0 var(--path-edge),
+    inset -2px 0 var(--path-edge);
+}
+@utility map-spur {
+  height: 14px;
+  background:
+    linear-gradient(90deg, var(--path-dot) 0 4px, transparent 4px) left center / 12px 4px repeat-x,
+    var(--path);
+  box-shadow:
+    inset 0 2px var(--path-edge),
+    inset 0 -2px var(--path-edge);
+}
+/* level marker: a round dot, red = cleared (past role), yellow = current.
+   The logo sits on a cream face plate inside the coloured ring, so every
+   logo reads (a red logo on a red dot would vanish). */
+@utility map-node {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, #f7f2e4 0 56%, #1c1a22 57% 62%, transparent 63%),
+    radial-gradient(
+    circle at 36% 30%,
+    color-mix(in srgb, var(--node), white 45%),
+    var(--node) 55%,
+    color-mix(in srgb, var(--node), black 30%)
+  );
+  box-shadow:
+    0 0 0 2px #1c1a22,
+    0 3px 0 2px #1c1a22,
+    0 7px 0 2px rgb(0 0 0 / 0.25);
 }
 
 /* Small controls: simple 2px ring + hard shadow (a full window would swallow them) */
@@ -361,7 +444,8 @@
    glare across the top (::after, over the content). Depth comes from inset
    shadows: the glass sits recessed in the bezel. Light room: a bright
    screen with dark ink; dark room: dark glass with glowing phosphor.
-   Colours come from the --crt-* tokens. Content inside must be relative. */
+   Colours come from the --crt-* tokens. Use the <Crt> component: it wraps
+   the content (relative, fisheye-bent) inside the glass. */
 @utility crt {
   position: relative;
   overflow: hidden;
@@ -392,11 +476,20 @@
     inset: 0;
     pointer-events: none;
     border-radius: inherit;
+    animation: crtStatic 0.5s steps(1, end) infinite;
     background:
+      var(--crt-static),
       radial-gradient(ellipse 70% 38% at 32% 0%, rgb(255 255 255 / var(--crt-glare)), transparent 70%),
       radial-gradient(ellipse 85% 85% at 50% 50%, transparent 60%, rgb(0 0 0 / var(--crt-corner)) 100%),
       repeating-linear-gradient(0deg, var(--crt-scan) 0 1px, transparent 1px 3px);
   }
+}
+/* content bent by the shared #crt-fisheye filter (see Crt.tsx), with a
+   faint irregular brightness flicker */
+@utility crt-fisheye {
+  position: relative;
+  filter: url(#crt-fisheye);
+  animation: crtFlicker 4s steps(1, end) infinite;
 }
 @utility phosphor {
   color: var(--crt-amber);
@@ -466,15 +559,16 @@
 }
 @utility key {
   color: var(--btn-neutral-label);
+  --key-hi: var(--key-hi-mix);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-face), white 22%),
+    color-mix(in srgb, var(--btn-face), white var(--key-hi)),
     var(--btn-face) 52%,
     color-mix(in srgb, var(--btn-face), black 8%)
   );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / var(--key-line));
   transition: transform 80ms steps(2, end);
   & + & {
     border-top: 2px solid var(--color-btn-line);
@@ -508,6 +602,15 @@
   }
 }
 
+/* horizontal key block (mobile bottom bar): seams between keys run vertical */
+@utility key-row {
+  flex-direction: row;
+  & > .key + .key {
+    border-top: 0;
+    border-left: 2px solid var(--color-btn-line);
+  }
+}
+
 /* Marquee: a backlit lightbox held by metal retainer strips (top and
    bottom). Light room: white candy-cab glass with the lime stripe; dark
    room: lit artwork glowing warm into the room. */
@@ -538,6 +641,9 @@
 
   body {
     @apply text-text font-body antialiased;
+    /* castle towers and plinths reach past the content edge; never let them
+       make the page scroll sideways */
+    overflow-x: clip;
     background: transparent;
     line-height: 1.6;
     position: relative;
@@ -624,37 +730,148 @@
     }
   }
 
-  /* Sticky section headings: the strip behind the battlements is only
-     filled while the heading is stuck (scroll-state queries; browsers
-     without them just show the gaps). */
-  .sticky-heading {
-    container-type: scroll-state;
-  }
-  .sticky-fill {
-    display: none;
-  }
-  @container scroll-state(stuck: top) {
-    .sticky-fill {
-      display: block;
-    }
-  }
-
-  /* Voxel LED (VoxelLed.tsx): lit = LED colour + glow, then dark, in
-     hard steps. Faces are currentColor, so only color/filter animate. */
-  .voxel-led {
-    color: var(--led-on);
-    filter: drop-shadow(0 0 3px var(--led-on));
+  /* Voxel LED (VoxelLed.tsx): the lit asset glows and blinks over the
+     dark one, in hard steps */
+  .voxel-led-on {
+    filter: drop-shadow(0 0 3px #4be86e);
     animation: ledBlink 1.2s steps(1, end) infinite;
   }
   @keyframes ledBlink {
     50%,
     100% {
-      color: var(--led-off);
-      filter: none;
+      opacity: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .voxel-led {
+    .voxel-led-on {
+      animation: none;
+    }
+  }
+
+  /* ── Experience map: living landmarks (MapScene.tsx) ── */
+  .pixelated {
+    image-rendering: pixelated;
+  }
+  .scene-sprite {
+    animation: sceneSheet 1s steps(4) infinite;
+  }
+  @keyframes sceneSheet {
+    to {
+      background-position: calc(var(--w) * -4) 0;
+    }
+  }
+  .scene-bob {
+    animation: sceneBob 2.4s steps(1, end) infinite;
+  }
+  @keyframes sceneBob {
+    50% {
+      translate: 0 2px;
+    }
+  }
+  .scene-light {
+    background: var(--c);
+    box-shadow: 0 0 6px 1px var(--c);
+    animation: sceneBlink 1.2s steps(1, end) infinite;
+  }
+  @keyframes sceneBlink {
+    50%,
+    100% {
+      opacity: 0.25;
+      box-shadow: none;
+    }
+  }
+  .scene-smoke {
+    width: 6px;
+    height: 6px;
+    background: rgb(220 220 225 / 0.85);
+    animation: sceneSmoke 3.3s steps(11) infinite;
+  }
+  @keyframes sceneSmoke {
+    from {
+      translate: 0 0;
+      opacity: 0.9;
+    }
+    to {
+      translate: 10px -34px;
+      scale: 1.8;
+      opacity: 0;
+    }
+  }
+  /* drifting cloud shadows and a moving sea */
+  .map-cloud {
+    position: absolute;
+    width: 220px;
+    height: 70px;
+    border-radius: 45%;
+    background: rgb(20 30 40 / var(--cloud-a));
+    pointer-events: none;
+    animation: mapCloud 70s steps(140) infinite;
+  }
+  @keyframes mapCloud {
+    from {
+      translate: -260px 0;
+    }
+    to {
+      translate: 1400px 0;
+    }
+  }
+  .map-sea {
+    animation: seaDrift 2.4s steps(6) infinite;
+  }
+  @keyframes seaDrift {
+    to {
+      background-position: 24px 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-sprite,
+    .scene-bob,
+    .scene-light,
+    .scene-smoke,
+    .map-cloud,
+    .map-sea {
+      animation: none;
+    }
+    .scene-smoke {
+      display: none;
+    }
+  }
+
+  /* theme switch flip: the mid frame (lever pointing at you) for one step */
+  .switch-mid {
+    animation: switchMid 140ms steps(1, end);
+  }
+  @keyframes switchMid {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .switch-mid {
+      animation: none;
+    }
+  }
+
+  /* CRT: static grain jumps around; brightness dips now and then */
+  @keyframes crtStatic {
+    0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+    25% { background-position: 31px 17px, 0 0, 0 0, 0 0; }
+    50% { background-position: 63px 41px, 0 0, 0 0, 0 0; }
+    75% { background-position: 12px 77px, 0 0, 0 0, 0 0; }
+  }
+  @keyframes crtFlicker {
+    0%, 100% { opacity: 1; }
+    41% { opacity: 0.93; }
+    43% { opacity: 1; }
+    77% { opacity: 0.96; }
+    78% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .crt-fisheye,
+    .crt::after {
       animation: none;
     }
   }
@@ -734,11 +951,6 @@
   }
 }
 
-/* Dark theme castle interiors: faint edge only, no inner line. Unlayered
-   so it beats the utilities. */
-.dark .pixel-frame {
-  box-shadow: none;
-}
 
 /* Dark room marquee: lit artwork glowing warm into the room */
 .dark .marquee {

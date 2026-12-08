@@ -1,7 +1,8 @@
+import { Crt } from "../ui/Crt";
 import { AnimatedSection } from "../ui/animation";
 import type { QuickStats } from "../../types/portfolio";
 
-/* Quick stats as an arcade HI-SCORE board: one CRT screen in a cabinet
+/* Quick stats on a CRT score board: one screen in a cabinet
    bezel, red labels over glowing amber numbers. */
 const StatsSection = ({ quickStats }: { quickStats: QuickStats }) => {
   const stats = [
@@ -13,12 +14,12 @@ const StatsSection = ({ quickStats }: { quickStats: QuickStats }) => {
 
   return (
     <AnimatedSection id="stats">
-      <div className="my-4 p-3 bg-card rounded-xl shadow-neumorphic">
-        <div className="crt px-4 pt-3 pb-4">
-          <p className="relative m-0 mb-2 text-center text-label font-bold tracking-[0.3em] crt-label">
-            HI-SCORE
+      <div className="my-4 p-3 bg-card shadow-neumorphic">
+        <Crt className="px-8 pt-3 pb-4">
+          <p className="m-0 mb-2 text-center text-label font-bold tracking-[0.3em] crt-label">
+            At a Glance
           </p>
-          <dl className="relative m-0 grid grid-cols-2 md:grid-cols-4 gap-y-3">
+          <dl className="m-0 grid grid-cols-2 md:grid-cols-4 gap-y-3">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse items-center">
                 <dt className="text-label uppercase tracking-wider crt-dim">
@@ -30,7 +31,7 @@ const StatsSection = ({ quickStats }: { quickStats: QuickStats }) => {
               </div>
             ))}
           </dl>
-        </div>
+        </Crt>
       </div>
     </AnimatedSection>
   );

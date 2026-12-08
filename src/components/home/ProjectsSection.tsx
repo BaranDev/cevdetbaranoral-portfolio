@@ -1,3 +1,4 @@
+import { Crt } from "../ui/Crt";
 import {
   FolderGit2,
   LayoutGrid,
@@ -38,24 +39,24 @@ const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <AnimatedItem>
       <article
-        className="h-full flex flex-col overflow-hidden bg-card rounded-xl shadow-neumorphic t-molding transition-transform duration-200 hover:-translate-y-1"
+        className="h-full flex flex-col overflow-hidden bg-card shadow-neumorphic transition-transform duration-200 hover:-translate-y-1"
         aria-label={project.title}
       >
-        <header className="marquee rounded-md px-4 pt-3 pb-4 flex items-start justify-between gap-2">
+        <header className="marquee mx-2 mt-1 rounded-md px-4 pt-3 pb-4 flex items-start justify-between gap-2">
           <h3 className="font-heading text-text m-0 text-title text-lift">
             {project.title}
           </h3>
           <Badge>{project.status}</Badge>
         </header>
 
-        <div className="crt mx-3 mt-3 px-4 py-3">
+        <Crt className="mx-3 mt-3 px-6 py-3">
           {project.award && (
-            <p className="relative m-0 mb-2 text-label font-bold uppercase tracking-wider crt-label flex items-center gap-1.5">
+            <p className="m-0 mb-2 text-label font-bold uppercase tracking-wider crt-label flex items-center gap-1.5">
               <Trophy size={12} />
               {project.award}
             </p>
           )}
-          <dl className="relative m-0 flex flex-wrap gap-x-5 gap-y-1">
+          <dl className="m-0 flex flex-wrap gap-x-5 gap-y-1">
             {project.impact.metrics.map((m) => (
               <div key={m.label} className="flex flex-col-reverse">
                 <dt className="text-label uppercase tracking-wider crt-dim">
@@ -65,7 +66,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
               </div>
             ))}
           </dl>
-        </div>
+        </Crt>
 
         <div className="px-4 pt-3 pb-3">
           <p className="text-body text-text leading-relaxed m-0 mb-3">
@@ -82,7 +83,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
         </div>
 
         {hasLinks && (
-          <div className="control-deck mt-auto rounded-md px-4 pt-3 pb-4 flex flex-wrap gap-3">
+          <div className="control-deck mx-2 mb-1 mt-auto rounded-md px-4 pt-3 pb-4 flex flex-wrap gap-3">
             {project.media?.demo && (
               <ProjectLink href={project.media.demo} face="face-green">
                 <ExternalLink size={12} /> Live Site
@@ -129,7 +130,7 @@ const ProjectsSection = ({ projects }: { projects: Project[] }) => {
       {other.length > 0 && (
         <>
           <h3 className="flex items-center justify-center gap-2 font-heading text-secondary text-title mt-8 mb-2 text-center">
-            <LayoutGrid size={16} /> More Projects
+            <LayoutGrid size={16} /> Other Work
           </h3>
           <ProjectGrid>
             {other.map((p) => (

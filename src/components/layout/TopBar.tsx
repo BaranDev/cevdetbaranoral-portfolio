@@ -1,4 +1,5 @@
-import { Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import LinkedinSolid from "../ui/LinkedinSolid";
 import { portfolioData } from "../../data/portfolio";
 import ThemeToggle from "../ui/ThemeToggle";
 import VoxelLed from "../ui/VoxelLed";
@@ -29,7 +30,7 @@ const TopBar = () => (
         aria-label="LinkedIn"
         className="hidden sm:inline-flex arcade-btn arcade-btn-round face-blue [--btn-rest:3px] [--btn-ring:3px] [--btn-rim:0_0_0_1px_color-mix(in_srgb,var(--btn-face),white_32%)] w-6 h-6 items-center justify-center"
       >
-        <Linkedin size={11} />
+        <LinkedinSolid size={11} />
       </a>
       <a
         href={`mailto:${email}`}
@@ -38,7 +39,7 @@ const TopBar = () => (
         <Mail size={12} /> Let's talk
       </a>
       {/* phones have no sidebar, so the theme switch lives here */}
-      <div className="md:hidden">
+      <div className="md:hidden ml-2">
         <ThemeToggle collapsed />
       </div>
     </div>

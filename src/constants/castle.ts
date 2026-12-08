@@ -1,26 +1,25 @@
-/* ── Castle palette: every stone takes its color from the theme ── */
-export const WALL = "var(--color-outline)";
-export const OPEN = "var(--color-card)";
+/* ── Castle layout (px). The stone is baked into the voxel assets
+   (scripts/voxel_build.py prints these numbers); only the pennant takes
+   its colour from the theme. ── */
 export const FLAG = "var(--color-accent)";
 
-/* ── Layout grid (px) ── */
-export const TOWER_W = 44; // crown sprite width (symmetric around x=22)
-export const TOWER_RAISE = 80; // how far the crowns rise above the panel top
-export const TOWER_OVERHANG = 10; // crown overhang past the panel edge
-export const WALL_H = 24; // curtain wall strip height
-export const WALL_RAISE = 16; // wall rise above the panel top
-export const TILE = 24; // battlement pattern tile width
-export const PLINTH_H = 12; // height of each plinth step
-export const PLINTH_DROP = 12; // how far the lower step hangs below the panel
-export const CROWN_BODY_X = 6; // crown body offset inside the sprite
-export const CROWN_BODY_W = 32; // crown body width inside the sprite
-export const CROWN_CREN_X = 2; // crenellation offset inside the sprite
+/* tower: one asset box; the body's front face sits inside it */
+export const TOWER_W = 64; // asset box width (ring overhang + receding side faces)
+export const TOWER_BODY_X = 8; // body front face starts this far into the box
+export const TOWER_BODY_W = 40; // body front face width (10 cubes)
+export const CROWN_H = 68; // crown asset height; the 8px shaft tile repeats below
+export const POLE_X = 33; // pennant starts just right of the pole
+export const TOWER_RAISE = 80; // box top (pole tip) above the panel top
+export const TOWER_OVERHANG = 12; // body front sticks out this far past the panel edge
 
-export const WALL_TUCK = 4; // wall courses run this far under each tower, so no seam shows
-export const WALL_CAP = 0; // solid straight end-cap at each wall end
+/* curtain wall: sits on the panel top, between the towers */
+export const WALL_H = 26; // battlement tile height (wall + merlons)
+export const COURSE_H = 24; // plain run (no merlons), tucked under the towers
+export const TILE = 24; // battlement tile: 6 cubes
+export const WALL_TUCK = 4; // courses run this far under each tower
+export const WALL_INSET = TOWER_BODY_W - TOWER_OVERHANG; // wall ends at the towers' inner faces
 
-/* wall ends flush with the crown body's inner edge */
-export const WALL_INSET = CROWN_BODY_X + CROWN_BODY_W - TOWER_OVERHANG;
-
-/* plinth ends flush with the crenellation (the crown's widest part) */
-export const PLINTH_OVERHANG = TOWER_OVERHANG - CROWN_CREN_X;
+/* plinth: protruding slab steps in front of the panel bottom */
+export const PLINTH_H = 10; // slab asset height (2 cubes + top face)
+export const PLINTH_DROP = 12; // lower step's bottom below the panel
+export const PLINTH_OVERHANG = TOWER_OVERHANG; // lower step flush with the towers' outer faces
