@@ -60,13 +60,13 @@ const SocialButton = ({
 );
 
 const ContactSection = ({ personal }: { personal: Personal }) => (
-  <AnimatedSection id="contact" className="py-12">
+  <AnimatedSection id="contact" className="py-8 md:py-12">
     <SectionHeading>
       <Mail size={22} /> Let's Connect
     </SectionHeading>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8 mt-4">
       <AnimatedItem>
-        <div className="h-full p-8 bg-card shadow-neumorphic">
+        <div className="h-full p-5 md:p-8 bg-card shadow-neumorphic">
           <div className="flex flex-col gap-4">
             <ContactItem icon={Mail} label="Email">
               {personal.email}
@@ -93,7 +93,7 @@ const ContactSection = ({ personal }: { personal: Personal }) => (
         </div>
       </AnimatedItem>
       <AnimatedItem>
-        <div className="h-full p-8 bg-card shadow-neumorphic text-center flex flex-col items-center justify-center gap-6">
+        <div className="h-full p-5 md:p-8 bg-card shadow-neumorphic text-center flex flex-col items-center justify-center gap-6">
           <h3 className="font-heading text-primary m-0 text-title text-lift">
             Ready to Build Together?
           </h3>

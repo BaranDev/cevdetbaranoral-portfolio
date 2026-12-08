@@ -8,7 +8,7 @@ const EducationSection = ({ education }: { education: Education[] }) => (
     <SectionHeading>
       <GraduationCap size={22} /> Education
     </SectionHeading>
-    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] auto-rows-fr gap-4 mt-4">
+    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] sm:auto-rows-fr gap-4 mt-4">
       {education.map((edu) => (
         <AnimatedItem key={edu.degree}>
           <div className="h-full p-4 bg-card shadow-neumorphic">
