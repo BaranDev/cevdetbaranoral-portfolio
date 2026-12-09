@@ -1,0 +1,10 @@
+# The pages.dev addresses mirror cevdetbaran.com: keep them out of search
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Vite bundles carry a content hash in the name (build.assetsDir = "bundle")
+/bundle/*
+  Cache-Control: public, max-age=31536000, immutable
