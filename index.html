@@ -94,13 +94,23 @@
     <!-- favicon and mobile status bar -->
 
     <!-- tiny icon in the tab -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
 
     <!-- icon for when people save it to home screen -->
-    <link rel="apple-touch-icon" href="/favicon.webp" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- matches the browser status bar to my theme color -->
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e6e2d9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0b10" />
+
+    <!-- set the room before first paint so the pre-rendered page shows in the right theme -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.classList.toggle("dark", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+      } catch (e) {}
+    </script>
 
     <!-- just loading some external stuff -->
 
@@ -114,6 +124,14 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ProfilePage",
+            "@id": "https://cevdetbaran.com/#profile",
+            "url": "https://cevdetbaran.com/",
+            "name": "Cevdet Baran Oral | Full-Stack Developer Portfolio",
+            "inLanguage": "en",
+            "mainEntity": { "@id": "https://cevdetbaran.com/#person" }
+          },
+          {
             "@type": "WebSite",
             "name": "Cevdet Baran Oral - Portfolio",
             "url": "https://cevdetbaran.com/",
@@ -122,6 +140,7 @@
           },
           {
             "@type": "Person",
+            "@id": "https://cevdetbaran.com/#person",
             "name": "Cevdet Baran Oral",
             "url": "https://cevdetbaran.com/",
             "image": "https://cevdetbaran.com/assets/me-4125x4125.jpg",
