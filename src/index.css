@@ -141,6 +141,13 @@
   --led-off: #1f5a2c;
   --tint: 18%;
   --lift: rgb(30 28 36 / 0.16); /* lifted-text shadow */
+  --text-vx:
+    0 -1px 0 color-mix(in srgb, currentColor 45%, white),
+    1px -1px 0 color-mix(in srgb, currentColor 45%, var(--color-card));
+  --text-vx-deep:
+    0 -1px 0 color-mix(in srgb, currentColor 45%, white),
+    1px -1px 0 color-mix(in srgb, currentColor 60%, var(--color-card)),
+    2px -1px 0 color-mix(in srgb, currentColor 42%, var(--color-card));
   /* CRT, light room: a bright screen, dark ink, no glow */
   --crt-bg: #f3f5ef;
   --crt-edge: #d3d8cf;
@@ -296,17 +303,18 @@
   background-clip: border-box;
 }
 
-/* Floating panel: every card, the sidebar, drawers and dialogs, framed in
-   voxel cubes: a 9-slice border-image (public/voxel/card-*.svg,
-   scripts/voxel_build.py), one small cube per 8px along every edge, in the
-   8px border the cards always had. The card's background
-   shows through the gaps between cubes. Voxel edges are square. */
+/* Floating panel: every card, the sidebar, drawers and dialogs, built as a
+   voxel slab: a 9-slice border-image (public/voxel/card-*.svg,
+   scripts/voxel_build.py) with a ring of small cubes on the card's 8px
+   border and the slab's top and right faces drawn outside it
+   (border-image-outset: 4px up, 8px right, the voxel 2:1 slope), so the
+   layout never moves. Leave 4px above and 8px to the right free. Voxel
+   edges are square. */
 @utility shadow-neumorphic {
   border: 8px solid transparent;
-  border-image: var(--vx-card) 8 / 8px repeat;
+  border-image: var(--vx-card) 12 16 8 8 / 12px 16px 8px 8px / 4px 8px 0 0 repeat;
   background-clip: border-box;
   border-radius: 0;
-  box-shadow: 0 6px 0 var(--color-btn-ground);
 }
 
 /* ── Overworld map (Experience): an island of grass tiles on a sea, ringed
@@ -430,11 +438,50 @@
     2px 2px 0 var(--color-panel-shadow);
 }
 
-/* ── Lifted text ──
-   Letters stand off their container: one clean hard shadow cast straight
-   down onto the surface (--lift is tuned per room). */
+/* ── Voxel text ──
+   Every letter on the page stands one voxel off its surface, in the same
+   projection as the voxel art (depth recedes up-right on a 2:1 slope): a
+   lighter top face above each stroke and a shaded right face beside it,
+   both mixed from the text's own colour (the side leans toward the card so
+   small text stays crisp). --text-vx is the body default (set on <body>,
+   resolved per element); text-lift is the deeper one for titles. Arcade
+   parts (buttons, keys, CRT glass, the switch) opt out. */
 @utility text-lift {
-  text-shadow: 0 2px 0 var(--lift);
+  text-shadow: var(--text-vx-deep);
+}
+
+/* ── Voxel slab ──
+   A box that stands out of the page by --vx-dy: a lighter top face and a
+   darker right face, mixed from --vx-face (the box's front colour). The
+   faces hang outside the box (no layout change) on the voxel art's 2:1
+   slope, so the box needs a positioned context (relative / sticky /
+   absolute) and room above and to its right. Voxel edges are square. */
+@utility box-voxel {
+  --vx-dy: 2px;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  &::before {
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--vx-dy);
+    background: color-mix(in srgb, var(--vx-face), white 30%);
+    transform-origin: 0 100%;
+    transform: skewX(-63.435deg);
+  }
+  &::after {
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: calc(var(--vx-dy) * 2);
+    background: color-mix(in srgb, var(--vx-face), black 38%);
+    transform-origin: 0 0;
+    transform: skewY(-26.565deg);
+  }
 }
 
 /* ── CRT screen ──
@@ -507,6 +554,7 @@
    Same in both rooms (coin doors are black metal); it re-points the text
    tokens so everything inside reads light on the metal. */
 @utility coin-door {
+  --vx-face: #2a2830;
   --color-text: #e6e3da;
   --color-secondary: #a19eab;
   --color-primary: #ffb547;
@@ -532,6 +580,7 @@
 
 /* Control panel: the darker, angled deck at the bottom of a cabinet */
 @utility control-deck {
+  --vx-face: color-mix(in srgb, var(--color-card-alt), black 12%);
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--color-card-alt), black 6%),
@@ -622,9 +671,8 @@
     inset 0 3px 0 #b9b5ab,
     inset 0 4px 0 #f4f2ec,
     inset 0 -3px 0 #b9b5ab,
-    inset 0 -7px 0 var(--trim),
-    0 0 0 2px var(--color-btn-line),
-    0 6px 0 var(--color-btn-ground);
+    inset 0 -7px 0 var(--trim);
+  --vx-face: #efe9dc;
 }
 
 @layer base {
@@ -647,6 +695,14 @@
     background: transparent;
     line-height: 1.6;
     position: relative;
+    text-shadow: var(--text-vx);
+  }
+  /* arcade hardware keeps its own lighting */
+  .arcade-btn,
+  .key,
+  .crt,
+  [role="switch"] {
+    text-shadow: none;
   }
 
   /* Noise Texture Overlay */
@@ -962,7 +1018,6 @@
     inset 0 4px 0 #77727f,
     inset 0 -3px 0 #4a4652,
     inset 0 -7px 0 var(--trim),
-    0 0 0 2px var(--color-btn-line),
-    0 6px 0 var(--color-btn-ground),
     0 0 36px rgb(255 160 70 / 0.12);
+  --vx-face: #2a2140;
 }

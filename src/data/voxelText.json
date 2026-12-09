@@ -1,0 +1,42 @@
+{
+  "name": {
+    "text": "Cevdet Baran Oral",
+    "w": 133.0,
+    "h": 12.0
+  },
+  "title": {
+    "text": "Full-Stack Developer",
+    "w": 120.0,
+    "h": 9.5
+  },
+  "h-experience": {
+    "text": "Experience",
+    "w": 86.0,
+    "h": 15.0
+  },
+  "h-projects": {
+    "text": "Featured Projects",
+    "w": 131.0,
+    "h": 15.0
+  },
+  "h-skills": {
+    "text": "Technical Skills",
+    "w": 119.0,
+    "h": 12.0
+  },
+  "h-education": {
+    "text": "Education",
+    "w": 75.0,
+    "h": 12.0
+  },
+  "h-awards": {
+    "text": "Awards & Certifications",
+    "w": 177.0,
+    "h": 12.0
+  },
+  "h-contact": {
+    "text": "Let's Connect",
+    "w": 98.0,
+    "h": 12.0
+  }
+}

@@ -1,6 +1,7 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import type { ComponentType, HTMLAttributes, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import CastlePanel from "./castle/CastlePanel";
+import VoxelText from "./VoxelText";
 
 /* ── Shared UI primitives used across pages ────────────────── */
 
@@ -58,35 +59,37 @@ export const Btn = ({
 };
 
 export const Chips = ({ children }: { children: ReactNode }) => (
-  <div className="flex flex-wrap gap-1">{children}</div>
+  <div className="flex flex-wrap gap-x-2 gap-y-2.5 pt-0.5">{children}</div>
 );
 
 export const Chip = ({ children }: { children: ReactNode }) => (
-  <span className="bg-card-alt text-text px-2 py-[2px] rounded-[4px] text-label font-medium shadow-[inset_0_-1px_0_var(--lo),inset_0_1px_0_var(--hi)]">
+  <span className="relative box-voxel [--vx-dy:2px] [--vx-face:var(--color-card-alt)] bg-card-alt text-text px-2 py-[2px] text-label font-medium">
     {children}
   </span>
 );
 
 export const Badge = ({ children }: { children: ReactNode }) => (
-  <span className="bg-(--btn-red) text-white rounded-[4px] px-2 py-[1px] text-label font-semibold uppercase tracking-wider whitespace-nowrap shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-1px_0_rgb(0_0_0/0.25)]">
+  <span className="relative box-voxel [--vx-dy:2px] [--vx-face:var(--btn-red)] bg-(--btn-red) text-white px-2 py-[1px] mr-1 text-label font-semibold uppercase tracking-wider whitespace-nowrap">
     {children}
   </span>
 );
 
+/* Section title on the castle wall: an icon plus the title as voxel
+   lettering (scripts/voxel_text.py, key h-<slug>). */
 export const SectionHeading = ({
-  children,
-  style,
+  icon: Icon,
+  slug,
+  title,
 }: {
-  children: ReactNode;
-  style?: CSSProperties;
+  icon: ComponentType<{ size?: number; className?: string }>;
+  slug: string;
+  title: string;
 }) => (
   <CastlePanel className="mt-24 mb-8 mx-2 md:mx-6">
-    <div
-      className="bg-card pixel-frame text-center py-2.5 px-4"
-      style={style}
-    >
-      <h2 className="flex items-center justify-center gap-2.5 font-heading text-text text-section text-lift">
-        {children}
+    <div className="bg-card pixel-frame text-center py-3 px-4">
+      <h2 className="m-0 flex items-center justify-center gap-2.5 font-heading text-text text-section text-lift [--px:1.5px] md:[--px:2px]">
+        <Icon size={22} className="shrink-0" />
+        <VoxelText k={`h-${slug}`} text={title} fallback="" className="min-w-0" />
       </h2>
     </div>
   </CastlePanel>

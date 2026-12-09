@@ -32,10 +32,8 @@ const SkillsSection = ({
   skills: Record<string, SkillCategory>;
 }) => (
   <AnimatedSection id="skills" className="py-8">
-    <SectionHeading>
-      <Zap size={22} /> Technical Skills
-    </SectionHeading>
-    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:auto-rows-fr gap-2 mt-4">
+    <SectionHeading icon={Zap} slug="skills" title="Technical Skills" />
+    <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:auto-rows-fr gap-x-4 gap-y-3 mt-4">
       {Object.entries(skills).map(([name, category]) => {
         const Icon = ICON_MAP[name] || Code2;
         return (

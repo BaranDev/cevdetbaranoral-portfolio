@@ -3,16 +3,19 @@ import type { ReactNode } from "react";
 /* Reusable CRT screen: .crt glass (bezel, mask, scanlines, glare) with the
    content bent by a gentle fisheye. The bulge is the shared #crt-fisheye
    SVG filter (mount <CrtFilters /> once); only the content is filtered,
-   so the bezel stays sharp. */
+   so the bezel stays sharp. `flat` skips the bend for wide strip screens,
+   where it squeezes glyphs sideways. */
 export const Crt = ({
   className = "",
+  flat = false,
   children,
 }: {
   className?: string;
+  flat?: boolean;
   children: ReactNode;
 }) => (
   <div className={`crt ${className}`}>
-    <div className="crt-fisheye">{children}</div>
+    <div className={flat ? "relative" : "crt-fisheye"}>{children}</div>
   </div>
 );
 

@@ -42,7 +42,7 @@ const ProjectCard = ({ project, className }: { project: Project; className?: str
         className="h-full flex flex-col overflow-hidden bg-card shadow-neumorphic transition-transform duration-200 hover:-translate-y-1"
         aria-label={project.title}
       >
-        <header className="marquee mx-2 mt-1 rounded-md px-4 pt-3 pb-4 flex items-start justify-between gap-2">
+        <header className="marquee relative box-voxel mx-2 mt-1 mr-3 px-4 pt-3 pb-4 flex items-start justify-between gap-2">
           <h3 className="font-heading text-text m-0 text-title text-lift">
             {project.title}
           </h3>
@@ -83,7 +83,7 @@ const ProjectCard = ({ project, className }: { project: Project; className?: str
         </div>
 
         {hasLinks && (
-          <div className="control-deck mx-2 mb-1 mt-auto rounded-md px-2 md:px-4 pt-3 pb-4 flex flex-wrap gap-1.5 md:gap-3">
+          <div className="control-deck relative box-voxel mx-2 mr-3 mb-1 mt-auto px-2 md:px-4 pt-3 pb-4 flex flex-wrap gap-1.5 md:gap-3">
             {project.media?.demo && (
               <ProjectLink href={project.media.demo} face="face-green">
                 <ExternalLink size={12} /> Live Site
@@ -119,9 +119,7 @@ const ProjectsSection = ({ projects }: { projects: Project[] }) => {
 
   return (
     <AnimatedSection id="projects" className="py-8">
-      <SectionHeading>
-        <FolderGit2 size={22} /> Featured Projects
-      </SectionHeading>
+      <SectionHeading icon={FolderGit2} slug="projects" title="Featured Projects" />
       <div className={`grid grid-cols-1 ${GRID}`}>
         {featured.map((p) => (
           <ProjectCard key={p.id} project={p} />
