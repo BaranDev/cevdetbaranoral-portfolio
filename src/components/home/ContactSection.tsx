@@ -61,9 +61,7 @@ const SocialButton = ({
 
 const ContactSection = ({ personal }: { personal: Personal }) => (
   <AnimatedSection id="contact" className="py-8 md:py-12">
-    <SectionHeading>
-      <Mail size={22} /> Let's Connect
-    </SectionHeading>
+    <SectionHeading icon={Mail} slug="contact" title="Let's Connect" />
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8 mt-4">
       <AnimatedItem>
         <div className="h-full p-5 md:p-8 bg-card shadow-neumorphic">

@@ -111,29 +111,37 @@ write("castle/crown", tower, lambda _: (tx0, ty0, tx1 - tx0, cut - ty0), pz=2)
 shaft = tower_body(range(-6, 12))
 write("castle/shaft", shaft, lambda _: (tx0, cut, tx1 - tx0, 2 * C), pz=2)
 
-# ── card frame: a 9-slice (24x24, slice 8) with one small cube per slice:
-# 6px front face, depth 2px right / 1px up (same 2:1 slope). Quieter tones.
+# ── card frame: a 9-slice voxel slab. The card stands out of the page one
+# slab deep (SD px up, 2 * SD px right, the 2:1 slope): a lit top face and a
+# shaded right face drawn outside the card (border-image-outset), and on its
+# front a ring of small cubes, one per 8px cell: 6px front face, depth 2px
+# right / 1px up. Image 32 x 28: front plane x 0..24, y SD..SD+24; slices
+# top SD+8, right 2*SD+8, bottom 8, left 8 (see shadow-neumorphic in
+# src/index.css, which must match these numbers).
+SD = 4
 CARD = {
-    "light": {"stone": {"front": ["#b8b1a3", "#b2ab9c"], "top": ["#ddd7cb"], "right": ["#8f887b"], "ao": "#b8b1a3"}},
-    "dark": {"stone": {"front": ["#3d3850", "#38334a"], "top": ["#56506a"], "right": ["#29253a"], "ao": "#3d3850"}},
+    "light": {"front": ["#b8b1a3", "#b2ab9c"], "top": "#ddd7cb", "right": "#8f887b",
+              "slab_top": "#fdfbf6", "slab_right": "#cfc7b6"},
+    "dark": {"front": ["#3d3850", "#38334a"], "top": "#56506a", "right": "#29253a",
+             "slab_top": "#2c2838", "slab_right": "#0b0a0f"},
 }
-for room, pal in CARD.items():
-    pal["hole"] = pal["stone"]
-card = {}
-for gx in range(3):
+for room, s in CARD.items():
+    W = H = 24
+    body = [
+        # slab faces: top (0,SD)-(2SD,0)-(W+2SD,0)-(W,SD); right (W,SD)-(W+2SD,0)-(W+2SD,H)-(W,H+SD)
+        f'<path fill="{s["slab_top"]}" d="M0 {SD}L{2 * SD} 0H{W + 2 * SD}L{W} {SD}z"/>',
+        f'<path fill="{s["slab_right"]}" d="M{W} {SD}L{W + 2 * SD} 0V{H}L{W} {H + SD}z"/>',
+    ]
     for gy in range(3):
-        if (gx, gy) != (1, 1):
-            card[(gx, gy)] = True
-parts = []
-for room, pal in CARD.items():
-    s = pal["stone"]; body = []
-    for (gx, gy) in sorted(card, key=lambda g: (-g[1], g[0])):
-        x0, y0 = gx * 8, gy * 8 + 2
-        f = s["front"][(gx + gy) % len(s["front"])]
-        body.append(f'<path fill="{s["top"][0]}" d="M{x0} {y0}l2 -1h6l-2 1z"/>'
-                    f'<path fill="{s["right"][0]}" d="M{x0 + 6} {y0}l2 -1v6l-2 1z"/>'
-                    f'<path fill="{f}" d="M{x0} {y0}h6v6h-6z"/>')
-    out = ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" '
+        for gx in range(3):
+            if (gx, gy) == (1, 1): continue
+            x0, y0 = gx * 8, SD + gy * 8 + 2
+            f = s["front"][(gx + gy) % len(s["front"])]
+            body.append(f'<path fill="{s["top"]}" d="M{x0} {y0}l2 -1h6l-2 1z"/>'
+                        f'<path fill="{s["right"]}" d="M{x0 + 6} {y0}l2 -1v6l-2 1z"/>'
+                        f'<path fill="{f}" d="M{x0} {y0}h6v6h-6z"/>')
+    w, h = W + 2 * SD, H + SD
+    out = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
            'shape-rendering="crispEdges">' + "".join(body) + "</svg>")
     open(f"public/voxel/card-{room}.svg", "w").write(out)
     total += len(out)

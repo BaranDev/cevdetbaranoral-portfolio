@@ -15,17 +15,17 @@ const StatsSection = ({ quickStats }: { quickStats: QuickStats }) => {
   return (
     <AnimatedSection id="stats">
       <div className="my-4 p-3 bg-card shadow-neumorphic">
-        <Crt className="px-8 pt-3 pb-4">
-          <p className="m-0 mb-2 text-center text-label font-bold tracking-[0.3em] crt-label">
+        <Crt flat className="px-6 md:px-8 pt-3 pb-4">
+          <p className="m-0 mb-2 text-center text-meta font-bold tracking-[0.15em] uppercase crt-label">
             At a Glance
           </p>
           <dl className="m-0 grid grid-cols-2 md:grid-cols-4 gap-y-3">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse items-center">
-                <dt className="text-label uppercase tracking-wider crt-dim">
+                <dt className="text-meta uppercase tracking-wider crt-dim">
                   {s.label}
                 </dt>
-                <dd className="m-0 text-stat font-bold phosphor leading-tight">
+                <dd className="m-0 text-stat md:text-[2rem] font-bold phosphor leading-tight">
                   {s.value}
                 </dd>
               </div>

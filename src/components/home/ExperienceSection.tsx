@@ -42,9 +42,7 @@ const Compass = () => (
    living landmark of the place (MapScene). */
 const ExperienceSection = ({ experience }: { experience: Experience[] }) => (
   <AnimatedSection id="experience" className="py-8">
-    <SectionHeading>
-      <Briefcase size={22} /> Experience
-    </SectionHeading>
+    <SectionHeading icon={Briefcase} slug="experience" title="Experience" />
     <div className="map-sea mt-4 shadow-neumorphic p-2 md:p-5">
     <div className="map-land relative overflow-hidden px-1 pt-3 pb-3 md:px-6 md:pt-12 md:pb-12">
       <span aria-hidden="true" className="map-cloud top-[18%]" />
@@ -113,7 +111,7 @@ const ExperienceSection = ({ experience }: { experience: Experience[] }) => (
                         <span className="font-body text-secondary text-meta"> · {job.title}</span>
                       </h3>
                       {/* dates on a small CRT readout */}
-                      <Crt className="px-3 py-0.5 rounded-[6px] text-meta phosphor whitespace-nowrap">
+                      <Crt flat className="px-3 py-0.5 rounded-[6px] text-meta phosphor whitespace-nowrap">
                         {job.duration}
                       </Crt>
                     </div>

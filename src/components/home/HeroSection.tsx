@@ -4,6 +4,7 @@ import CVDownloadButton from "../ui/CVDownloadButton";
 import CastlePanel from "../ui/castle/CastlePanel";
 import { Btn } from "../ui/primitives";
 import type { Personal } from "../../types/portfolio";
+import VoxelText from "../ui/VoxelText";
 
 const scrollTo = (id: string) =>
   requestAnimationFrame(() => {
@@ -21,7 +22,7 @@ const HeroSection = ({ personal }: { personal: Personal }) => {
       >
         <CastlePanel>
 
-        <div className="relative isolate bg-card pixel-frame overflow-hidden p-8 lg:pr-[300px] xl:pr-[370px] text-center lg:text-left">
+        <div className="relative isolate bg-card pixel-frame overflow-hidden p-6 sm:p-8 lg:pr-[300px] xl:pr-[370px] text-center lg:text-left">
           {/* Canopy light behind the portrait: the subject wears all black, so
               on the dark theme this glow is what keeps him off the card. */}
           <div
@@ -35,7 +36,7 @@ const HeroSection = ({ personal }: { personal: Personal }) => {
 
           {/* Mobile: a cropped band above the text. */}
           <img
-            className="lg:hidden -mx-8 -mt-8 mb-5 w-[calc(100%+4rem)] max-w-none h-[300px] object-cover object-[50%_10%]"
+            className="lg:hidden -mx-6 -mt-6 w-[calc(100%+3rem)] sm:-mx-8 sm:-mt-8 sm:w-[calc(100%+4rem)] mb-5 max-w-none h-[300px] object-cover object-[50%_10%]"
             src={personal.portraitImage}
             alt={personal.name}
             width={741}
@@ -48,11 +49,16 @@ const HeroSection = ({ personal }: { personal: Personal }) => {
             {personal.location}
           </p>
 
-          <h1 className="font-heading text-display mb-1 bg-gradient-to-br from-primary via-accent to-magical text-transparent bg-clip-text">
-            {personal.name}
+          <h1 className="m-0 mb-2 [--px:2px] sm:[--px:3px]">
+            <VoxelText
+              className="mx-auto lg:mx-0"
+              k="name"
+              text={personal.name}
+              fallback="font-heading text-display bg-gradient-to-br from-primary via-accent to-magical text-transparent bg-clip-text"
+            />
           </h1>
-          <p className="text-secondary text-lead mb-1.5 font-medium">
-            {personal.title}
+          <p className="m-0 mb-3 [--px:1.5px] sm:[--px:2px]">
+            <VoxelText className="mx-auto lg:mx-0" k="title" text={personal.title} fallback="text-secondary text-lead font-medium" />
           </p>
           <p className="text-accent italic text-body mb-4 leading-relaxed">
             {personal.tagline}

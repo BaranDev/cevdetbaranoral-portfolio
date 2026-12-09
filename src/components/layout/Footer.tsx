@@ -50,7 +50,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="coin-door t-molding mt-12 rounded-t-2xl p-8 relative overflow-hidden">
+    <footer className="coin-door t-molding box-voxel [--vx-dy:4px] mt-12 p-8 relative overflow-x-clip">
 
       <div className="flex flex-wrap gap-8 justify-between max-w-[1200px] mx-auto">
         <div className="flex-1 min-w-[200px] mb-6 md:mb-0">

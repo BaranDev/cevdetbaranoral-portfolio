@@ -11,7 +11,7 @@ const { email, socialLinks } = portfolioData.personal;
    sit inside the marquee. Height comes from --topbar-h so the sticky
    section headings can sit just below it. */
 const TopBar = () => (
-  <div className="marquee sticky top-3 z-20 mx-auto mt-3 mb-6 md:mb-2 w-[calc(100%-1rem)] md:w-[70%] h-(--topbar-h) pl-4 md:pl-5 pr-3 md:pr-4 flex items-center justify-between gap-2 md:gap-3 rounded-md">
+  <div className="marquee sticky top-3 z-20 mx-auto mt-3 mb-6 md:mb-2 w-[calc(100%-1rem)] md:w-[70%] h-(--topbar-h) pl-4 md:pl-5 pr-3 md:pr-4 flex items-center justify-between gap-2 md:gap-3 box-voxel [--vx-dy:3px]">
     <p className="m-0 flex items-center gap-2.5 min-w-0 text-text">
       <VoxelLed />
       <span className="truncate font-heading text-meta sm:text-title text-lift">

@@ -5,9 +5,7 @@ import type { Education } from "../../types/portfolio";
 
 const EducationSection = ({ education }: { education: Education[] }) => (
   <AnimatedSection id="education" className="py-8">
-    <SectionHeading>
-      <GraduationCap size={22} /> Education
-    </SectionHeading>
+    <SectionHeading icon={GraduationCap} slug="education" title="Education" />
     <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] sm:auto-rows-fr gap-4 mt-4">
       {education.map((edu) => (
         <AnimatedItem key={edu.degree}>
