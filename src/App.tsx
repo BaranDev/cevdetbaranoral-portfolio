@@ -23,9 +23,10 @@ function AnalyticsTracker() {
   return null;
 }
 
-function App() {
+// Everything inside the router; the build-time pre-render wraps it in a MemoryRouter
+export function AppRoutes() {
   return (
-    <Router>
+    <>
       <AnalyticsTracker />
       <Layout>
         <Routes>
@@ -33,6 +34,14 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppRoutes />
     </Router>
   );
 }

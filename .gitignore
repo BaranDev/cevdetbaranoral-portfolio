@@ -34,3 +34,7 @@ prompts_for_background.md
 
 # python bytecode from the asset generators
 __pycache__/
+
+# Asset generators (voxel art, fonts, share card, fisheye map) run once on the
+# author's machine; their outputs in public/ and src/data/ are committed
+scripts/

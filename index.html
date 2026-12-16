@@ -41,7 +41,7 @@
     <!-- the main preview image for shares -->
     <meta
       property="og:image"
-      content="https://cevdetbaran.com/assets/banner_1200x630.jpg"
+      content="https://cevdetbaran.com/assets/og-card.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -50,7 +50,7 @@
     <!-- describe the pic for accessibility -->
     <meta
       property="og:image:alt"
-      content="Cevdet Baran Oral portfolio banner - full-stack developer specializing in AI and cloud systems"
+      content="Cevdet Baran Oral, Full-Stack Developer, in a pixel-art castle frame: SaaS platforms, mobile apps, AI products. Teknofest 2024 finalist."
     />
 
     <!-- where to go when they click the share card -->
@@ -82,25 +82,35 @@
     <!-- optimized image for twitter -->
     <meta
       name="twitter:image"
-      content="https://cevdetbaran.com/assets/banner_1200x630.jpg"
+      content="https://cevdetbaran.com/assets/og-card.jpg"
     />
 
     <!-- alt text for twitter image -->
     <meta
       name="twitter:image:alt"
-      content="Cevdet Baran Oral portfolio banner - full-stack developer specializing in AI and cloud systems"
+      content="Cevdet Baran Oral, Full-Stack Developer, in a pixel-art castle frame: SaaS platforms, mobile apps, AI products. Teknofest 2024 finalist."
     />
 
     <!-- favicon and mobile status bar -->
 
     <!-- tiny icon in the tab -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
 
     <!-- icon for when people save it to home screen -->
-    <link rel="apple-touch-icon" href="/favicon.webp" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- matches the browser status bar to my theme color -->
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e6e2d9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0b10" />
+
+    <!-- set the room before first paint so the pre-rendered page shows in the right theme -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.classList.toggle("dark", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+      } catch (e) {}
+    </script>
 
     <!-- just loading some external stuff -->
 
@@ -114,6 +124,14 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ProfilePage",
+            "@id": "https://cevdetbaran.com/#profile",
+            "url": "https://cevdetbaran.com/",
+            "name": "Cevdet Baran Oral | Full-Stack Developer Portfolio",
+            "inLanguage": "en",
+            "mainEntity": { "@id": "https://cevdetbaran.com/#person" }
+          },
+          {
             "@type": "WebSite",
             "name": "Cevdet Baran Oral - Portfolio",
             "url": "https://cevdetbaran.com/",
@@ -122,6 +140,7 @@
           },
           {
             "@type": "Person",
+            "@id": "https://cevdetbaran.com/#person",
             "name": "Cevdet Baran Oral",
             "url": "https://cevdetbaran.com/",
             "image": "https://cevdetbaran.com/assets/me-4125x4125.jpg",
