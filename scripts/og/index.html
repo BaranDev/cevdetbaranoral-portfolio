@@ -1,0 +1,20 @@
+<!doctype html>
+<!--
+  Social share card (og:image / twitter:image), built from the site's own
+  components. Render once, then serve the JPG:
+    1. pnpm dev --port 5199
+    2. npx playwright screenshot --viewport-size "1200, 630" --wait-for-timeout 2000 http://localhost:5199/scripts/og/ og.png
+    3. python -c "from PIL import Image; Image.open('og.png').convert('RGB').save('public/assets/og-card.jpg', quality=88, optimize=True)"
+  Give the JPG a new name when it changes: Facebook, LinkedIn and X cache
+  previews by URL. Update og:image and twitter:image in index.html.
+-->
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>og card</title>
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

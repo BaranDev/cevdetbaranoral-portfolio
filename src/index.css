@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* the share-card source (scripts/og) is not part of the site: keep its classes out of the CSS */
+@source not "../scripts";
 
 /* ── Self-hosted pixel fonts ── */
 @font-face {
@@ -701,6 +703,8 @@
     line-height: 1.6;
     position: relative;
     text-shadow: var(--text-vx);
+    /* Pixelify's "fi" ligature reads as "A" ("finalist" -> "Analist") */
+    font-variant-ligatures: no-common-ligatures;
   }
   /* arcade hardware keeps its own lighting */
   .arcade-btn,
