@@ -10,7 +10,7 @@ Run after changing personal.name / personal.title in portfolioData.json or
 the colour tokens in src/index.css:
     python scripts/voxel_text.py
 Writes public/voxel/text-<key>-{light,dark}.svg (name, title, h-<section>) and
-src/data/voxelText.json (sizes the Hero needs).
+src/data/voxelText.json (sizes and fonts VoxelText needs).
 """
 import io, json, os, sys
 
@@ -53,6 +53,15 @@ def bitmap(font_file, size, text, wght=None):
     d.text((-x0 + 1, -y0 + 1), text, font=font, fill=1)
     px = img.load()
     return {(x, y) for y in range(img.height) for x in range(img.width) if px[x, y]}, img.height
+
+
+def advance(font_file, size, text, wght=None):
+    """unhinted advance width of the text in font pixels: what a browser lays out
+    (the 1-bit raster snaps each glyph to whole pixels and comes out wider)"""
+    t = TTFont(os.path.join(ROOT, "public", "fonts", font_file))
+    if wght: t = instantiateVariableFont(t, {"wght": wght})
+    cmap, hmtx = t.getBestCmap(), t["hmtx"]
+    return sum(hmtx[cmap[ord(ch)]][0] for ch in text) * size / t["head"].unitsPerEm
 
 
 def build(pixels, H, depth, colour_at):
@@ -108,8 +117,12 @@ for key, (ff, size, text, wght, depth, paint) in JOBS.items():
         path = os.path.join(ROOT, "public", "voxel", f"text-{key}-{room}.svg")
         open(path, "w", encoding="utf-8").write(out)
         print(f"{key}-{room}: {x1 - x0}x{y1 - y0} units, {len(out) / 1024:.1f} KB")
-    # w, h in font pixels (C svg units each): the Hero sizes the art as w * p, h * p
-    manifest[key] = {"text": text, "w": (x1 - x0) / C, "h": (y1 - y0) / C}
+    # w, h in font pixels (C svg units each): VoxelText sizes the art as w * p, h * p
+    # and lays the real (transparent) text over it in the same font at size * p
+    manifest[key] = {"text": text, "w": (x1 - x0) / C, "h": (y1 - y0) / C,
+                     "font": "heading" if ff.startswith("alagard") else "body", "size": size, "weight": wght or 400,
+                     # letter-spacing (font px) that stretches the live text over the lettering, extrusion excluded
+                     "ls": round(((x1 - x0) / C - depth - advance(ff, size, text, wght)) / len(text), 3)}
 
 json.dump(manifest, open(os.path.join(ROOT, "src", "data", "voxelText.json"), "w"), indent=2)
 print(json.dumps(manifest))

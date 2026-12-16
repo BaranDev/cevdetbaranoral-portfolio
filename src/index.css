@@ -453,9 +453,11 @@
 }
 
 /* VoxelText carries both rooms' art as --vt-light / --vt-dark; the room
-   class picks one, so pre-rendered HTML is right before React boots. */
-.voxel-text { background-image: var(--vt-light); }
+   class picks one, so pre-rendered HTML is right before React boots. Its
+   real text is transparent: no voxel shadow on it either. */
+.voxel-text { background-image: var(--vt-light); text-shadow: none; }
 .dark .voxel-text { background-image: var(--vt-dark); }
+.voxel-text::selection { color: transparent; }
 
 /* ── Voxel slab ──
    A box that stands out of the page by --vx-dy: a lighter top face and a
