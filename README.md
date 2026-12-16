@@ -21,6 +21,6 @@ Passionate developer with experience in building SaaS platforms, mobile applicat
 
 ### License
 
--   **Code** (everything that builds the site: `src/`, `scripts/`, config): [MIT](LICENSE).
+-   **Code** (everything that builds the site: `src/`, config, `prerender.mjs`): [MIT](LICENSE).
 -   **Content** is not covered by the MIT license: photos, the CV files, written copy, `src/data/portfolioData.json`, and the generated art in `public/voxel/` and `public/assets/` are © Cevdet Baran Oral, all rights reserved. Fork the code, bring your own content.
 -   **Fonts** in `public/fonts/` keep their own licenses: see [`public/fonts/LICENSES.txt`](public/fonts/LICENSES.txt).
