@@ -4,7 +4,7 @@
 // derived from the data: a real 404 page, sitemap.xml and llms.txt.
 import { readFileSync, writeFileSync, rmSync } from "node:fs";
 
-const at = (f) => new URL(`../${f}`, import.meta.url);
+const at = (f) => new URL(`./${f}`, import.meta.url);
 const { render } = await import(at("dist-ssr/entry-server.js").href);
 const data = JSON.parse(readFileSync(at("src/data/portfolioData.json"), "utf8"));
 const SITE = "https://cevdetbaran.com";
