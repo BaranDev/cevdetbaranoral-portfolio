@@ -14,6 +14,17 @@ vt323-digits.woff2
 alagard.woff2
   Alagard by Hewett Tsoi (Pix3M). Free font, used with credit to its author.
 
+voxel/pixelify-voxel.woff2
+  Pixelify Voxel: Pixelify Sans rebuilt out of voxel cubes as a colour font.
+  Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans);
+  voxel version 2026 Cevdet Baran Oral.
+  Licensed under the SIL Open Font License, Version 1.1 (full text below).
+
+voxel/alagard-voxel.woff2
+  Alagard Voxel: Alagard rebuilt out of voxel cubes as a colour font, with
+  added Turkish letters. Based on Alagard by Hewett Tsoi (Pix3M); voxel
+  version 2026 Cevdet Baran Oral.
+
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
