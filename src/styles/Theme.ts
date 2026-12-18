@@ -1,4 +1,3 @@
-// Theme.ts - Extended to support Medieval Magical Forest + Pixel Art aesthetic
 
 export interface ThemeColors {
   background: string;
@@ -117,13 +116,13 @@ const sharedTokens = {
 export const lightTheme: Theme = {
   ...sharedTokens,
   colors: {
-    background: "#f1f4f2", // Parchment-tinted light base
+    background: "#f1f4f2",
     surface: "#ffffff",
     text: "#2d2d2d",
-    primary: "#2f5d3a", // Deep forest green
+    primary: "#2f5d3a",
     secondary: "#5a7d4d",
-    accent: "#c08d2b", // Gold accent
-    magical: "#6d4bb8", // Arcane purple
+    accent: "#c08d2b",
+    magical: "#6d4bb8",
     firefly: "#ffe87a",
     mushroom: "#d94e4e",
     canopy: "#8fbf7a",
@@ -164,10 +163,10 @@ export const lightTheme: Theme = {
 export const darkTheme: Theme = {
   ...sharedTokens,
   colors: {
-    background: "#0e1512", // Deep forest night
+    background: "#0e1512",
     surface: "#18231d",
     text: "#e3ece8",
-    primary: "#3c8c54", // Lush moss
+    primary: "#3c8c54",
     secondary: "#547a4b",
     accent: "#d7a645",
     magical: "#a184ff",
@@ -208,7 +207,6 @@ export const darkTheme: Theme = {
   },
 };
 
-// Default export theme (dark preferred for ambiance)
 const Theme = darkTheme;
 
 export default Theme;

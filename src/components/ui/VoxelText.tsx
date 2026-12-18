@@ -3,13 +3,6 @@ import voxelText from "../../data/voxelText.json";
 
 type Art = { text: string; w: number; h: number; font: string; size: number; weight: number; ls: number };
 
-/* Voxel lettering from scripts/voxel_text.py (public/voxel/text-<key>-<room>.svg,
-   one art per theme, picked by the .dark class in CSS). Sized in font pixels:
-   set --px (css px per voxel) on a parent. The element holds the real text,
-   transparent, in the font and size the art was rasterised from, so search,
-   find-in-page, copy and translation all read it where the art stands. If the
-   data changed and the art was not regenerated, the live text shows instead,
-   styled by `fallback`. */
 const VoxelText = ({ k, text, fallback, className = "" }: { k: string; text: string; fallback: string; className?: string }) => {
   const art = (voxelText as Record<string, Art>)[k];
   if (!art || art.text !== text) return <span className={fallback}>{text}</span>;

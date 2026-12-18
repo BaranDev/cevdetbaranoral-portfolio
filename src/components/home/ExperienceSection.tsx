@@ -6,7 +6,6 @@ import { SectionHeading, Chips, Chip } from "../ui/primitives";
 import VoxelLed from "../ui/VoxelLed";
 import MapScene, { type SceneName } from "./MapScene";
 
-/* each stop's landmark (scripts/voxel_scenes.py) */
 const LANDMARK: Record<string, SceneName> = {
   "ozbul-bilisim": "harbour",
   "emu-it-fullstack": "campus",
@@ -16,7 +15,6 @@ const LANDMARK: Record<string, SceneName> = {
 };
 import type { Experience } from "../../types/portfolio";
 
-/* Pixel compass rose for the map's corner */
 const Compass = () => (
   <svg
     aria-hidden="true"
@@ -35,11 +33,6 @@ const Compass = () => (
   </svg>
 );
 
-/* Experience as a retro game overworld: an island on a moving sea, cloud
-   shadows drifting over it, a dotted sand path and a level marker per job
-   carrying the company logo (red = cleared, yellow + LED = current). Each
-   card sits beside its marker; on wide screens the other side shows a
-   living landmark of the place (MapScene). */
 const ExperienceSection = ({ experience }: { experience: Experience[] }) => (
   <AnimatedSection id="experience" className="py-8">
     <SectionHeading icon={Briefcase} slug="experience" title="Experience" />
@@ -50,11 +43,10 @@ const ExperienceSection = ({ experience }: { experience: Experience[] }) => (
       <Compass />
       <ol className="m-0 p-0 list-none">
         {experience.map((job, i) => {
-          const left = i % 2 === 0; // wide screens: card left of the trail
+          const left = i % 2 === 0;
           return (
             <AnimatedItem key={job.id}>
               <li className="grid grid-cols-[46px_1fr] md:grid-cols-[1fr_72px_1fr]">
-                {/* trail cell: dashes up to the previous marker and down to the next */}
                 <div className="relative flex items-center justify-center md:col-start-2 md:row-start-1">
                   {i > 0 && <span aria-hidden="true" className="map-trail absolute top-0 h-1/2 left-1/2 -translate-x-1/2" />}
                   {i < experience.length - 1 && (
@@ -97,7 +89,6 @@ const ExperienceSection = ({ experience }: { experience: Experience[] }) => (
                     left ? "md:col-start-1" : "md:col-start-3"
                   }`}
                 >
-                  {/* dashed spur from the trail to the card */}
                   <span
                     aria-hidden="true"
                     className={`map-spur absolute top-1/2 -translate-y-1/2 -left-4 w-6 ${
@@ -110,7 +101,6 @@ const ExperienceSection = ({ experience }: { experience: Experience[] }) => (
                         {job.company}
                         <span className="font-body text-secondary text-meta"> · {job.title}</span>
                       </h3>
-                      {/* dates on a small CRT readout */}
                       <Crt flat className="px-3 py-0.5 rounded-[6px] text-meta phosphor whitespace-nowrap">
                         {job.duration}
                       </Crt>

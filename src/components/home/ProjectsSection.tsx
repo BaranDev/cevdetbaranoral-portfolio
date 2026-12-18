@@ -18,7 +18,7 @@ const ProjectLink = ({
   children,
 }: {
   href: string;
-  face: string; // face-* utility (pushbutton colour)
+  face: string;
   children: ReactNode;
 }) => (
   <a
@@ -31,9 +31,6 @@ const ProjectLink = ({
   </a>
 );
 
-/* A project as a mini arcade cabinet, top to bottom: backlit marquee
-   (title + status), CRT screen (award + metrics as scores), cabinet body
-   (description + tech stickers), control deck (link buttons). */
 const ProjectCard = ({ project, className }: { project: Project; className?: string }) => {
   const hasLinks = project.media?.demo || project.media?.mock_demo || project.repo;
   return (
@@ -108,7 +105,6 @@ const ProjectCard = ({ project, className }: { project: Project; className?: str
 
 const GRID = "md:grid md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] md:auto-rows-fr gap-4 mt-4";
 
-/* phones: one swipeable row (next card peeks in), cards keep their own height */
 const RAIL =
   "flex items-start overflow-x-auto snap-x snap-mandatory -mx-3 px-3 scroll-px-3 pt-1 pb-4 [scrollbar-width:none] md:items-stretch md:overflow-visible md:mx-0 md:px-0 md:pt-0 md:pb-0";
 const RAIL_ITEM = "w-[85%] shrink-0 snap-start md:w-auto";

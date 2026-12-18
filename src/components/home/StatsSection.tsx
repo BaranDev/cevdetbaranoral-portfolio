@@ -2,8 +2,6 @@ import { Crt } from "../ui/Crt";
 import { AnimatedSection } from "../ui/animation";
 import type { QuickStats } from "../../types/portfolio";
 
-/* Quick stats on a CRT score board: one screen in a cabinet
-   bezel, red labels over glowing amber numbers. */
 const StatsSection = ({ quickStats }: { quickStats: QuickStats }) => {
   const stats = [
     { value: `${quickStats.yearsExperience}+`, label: "Years Exp." },

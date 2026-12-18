@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import CastlePanel from "./castle/CastlePanel";
 import VoxelText from "./VoxelText";
 
-/* ── Shared UI primitives used across pages ────────────────── */
-
 interface BtnProps {
   primary?: boolean;
   href?: string;
@@ -16,7 +14,6 @@ interface BtnProps {
   children: ReactNode;
 }
 
-/** Polymorphic button: renders Link when `to` is set, anchor when `href` is set, button otherwise. */
 export const Btn = ({
   primary = false,
   href,
@@ -74,8 +71,6 @@ export const Badge = ({ children }: { children: ReactNode }) => (
   </span>
 );
 
-/* Section title on the castle wall: an icon plus the title as voxel
-   lettering (scripts/voxel_text.py, key h-<slug>). */
 export const SectionHeading = ({
   icon: Icon,
   slug,

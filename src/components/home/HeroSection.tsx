@@ -23,8 +23,6 @@ const HeroSection = ({ personal }: { personal: Personal }) => {
         <CastlePanel>
 
         <div className="relative isolate bg-card pixel-frame overflow-hidden p-6 sm:p-8 lg:pr-[300px] xl:pr-[370px] text-center lg:text-left">
-          {/* Canopy light behind the portrait: the subject wears all black, so
-              on the dark theme this glow is what keeps him off the card. */}
           <div
             aria-hidden
             className="hidden lg:block absolute -z-10 right-[70px] bottom-0 w-[300px] h-[300px] rounded-full bg-primary/25 blur-3xl"
@@ -34,7 +32,6 @@ const HeroSection = ({ personal }: { personal: Personal }) => {
             className="hidden lg:block absolute -z-10 right-[30px] bottom-[110px] w-[160px] h-[160px] rounded-full bg-glow/20 blur-2xl"
           />
 
-          {/* Mobile: a cropped band above the text. */}
           <img
             className="lg:hidden -mx-6 -mt-6 w-[calc(100%+3rem)] sm:-mx-8 sm:-mt-8 sm:w-[calc(100%+4rem)] mb-5 max-w-none h-[300px] object-cover object-[50%_10%]"
             src={personal.portraitImage}
@@ -76,7 +73,6 @@ const HeroSection = ({ personal }: { personal: Personal }) => {
             <CVDownloadButton />
           </div>
 
-          {/* Desktop: portrait stands on the card floor, capped so it never outgrows the hero. */}
           <motion.img
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

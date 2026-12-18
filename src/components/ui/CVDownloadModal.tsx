@@ -21,10 +21,6 @@ interface CVDownloadModalProps {
   onClose: () => void;
 }
 
-/* Native <dialog> opened with showModal(): it renders in the top layer
-   (above every stacking context, transformed ancestors included), and the
-   browser handles Esc, the focus trap and the inert background. Page scroll
-   is locked by the `html:has(dialog:modal)` rule in index.css. */
 const CVDownloadModal = ({ isOpen, onClose }: CVDownloadModalProps) => {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -34,7 +30,6 @@ const CVDownloadModal = ({ isOpen, onClose }: CVDownloadModalProps) => {
     if (!dialog) return;
     if (isOpen && !dialog.open) {
       dialog.showModal();
-      // JRPG menus open with the cursor on the first entry
       dialog.querySelector("a")?.focus();
     }
     if (!isOpen && dialog.open) dialog.close();
@@ -42,7 +37,6 @@ const CVDownloadModal = ({ isOpen, onClose }: CVDownloadModalProps) => {
 
   const close = () => ref.current?.close();
 
-  // Arrow keys walk the menu, wrapping at the ends
   const moveCursor = (e: KeyboardEvent<HTMLUListElement>) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     e.preventDefault();
@@ -90,7 +84,6 @@ const CVDownloadModal = ({ isOpen, onClose }: CVDownloadModalProps) => {
                 download={f.filename}
                 hrefLang={f.lang}
                 onClick={close}
-                // the cursor follows the mouse too, so only one ▸ ever shows
                 onMouseEnter={(e) => e.currentTarget.focus()}
                 className="
                   group relative flex items-center gap-3 pl-8 pr-3 py-2.5 no-underline
