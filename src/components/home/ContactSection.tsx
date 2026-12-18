@@ -32,7 +32,6 @@ const ContactItem = ({
   </div>
 );
 
-/* each social link keeps one pushbutton colour across the site */
 const SOCIAL_FACE: Record<string, string> = {
   GitHub: "face-black",
   LinkedIn: "face-blue",

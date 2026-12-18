@@ -11,10 +11,6 @@ const LIGHT_COLORS: Record<string, string> = {
   yellow: "#ffe36a",
 };
 
-/* One landmark diorama on the Experience map (scripts/voxel_scenes.py):
-   a pixel-art PNG shown at 2x, plus its living parts from the manifest
-   (src/data/mapScenes.json): animated sprite sheets (flag, radar dish,
-   windmill rotor), a bobbing boat, blinking lights and chimney smoke. */
 const MapScene = ({ name }: { name: SceneName }) => {
   const { isDarkMode } = useTheme();
   const s = scenes[name];

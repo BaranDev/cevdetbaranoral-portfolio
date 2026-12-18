@@ -15,7 +15,6 @@ import {
 import ThemeToggle from "../ui/ThemeToggle";
 import CVDownloadModal from "../ui/CVDownloadModal";
 
-/* ── nav items ───────────────────────────────── */
 interface NavSection {
   id: string;
   label: string;
@@ -31,7 +30,6 @@ const NAV_SECTIONS: NavSection[] = [
   { id: "contact", label: "Contact", icon: Mail },
 ];
 
-/* green status LED on a nav key: lit when that key is active */
 const KeyLed = ({ on }: { on: boolean }) => (
   <span
     aria-hidden="true"
@@ -43,11 +41,9 @@ const KeyLed = ({ on }: { on: boolean }) => (
   />
 );
 
-/* ── Component ───────────────────────────────── */
 const Header = () => {
   const [collapsed, setCollapsed] = useState(false);
 
-  // Publish sidebar width so Layout's padding tracks expand/collapse
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--sidebar-w",
@@ -61,7 +57,6 @@ const Header = () => {
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
 
-  // track active section via IntersectionObserver
   useEffect(() => {
     if (!isHome) return;
     const ids = NAV_SECTIONS.map((s) => s.id);
@@ -103,36 +98,28 @@ const Header = () => {
     [isHome, navigate],
   );
 
-  // Mobile: show first 4 items + "more"
   const mobilePrimary = NAV_SECTIONS.slice(0, 4);
   const mobileSecondary = NAV_SECTIONS.slice(4);
 
-  // Sidebar nav: one connected block of uniform keys (key-stack / key in
-  // index.css), lifted like the other buttons. The active key sits pressed
-  // in with its green LED lit.
   const navItemClasses = `
     key flex items-center cursor-pointer w-full text-label font-bold whitespace-nowrap
     ${collapsed ? "flex-col justify-center gap-1 px-0 h-[46px]" : "px-3 gap-3 h-[42px]"}
   `;
 
-  // Mobile bottom bar key: label in normal case so "Experience" fits
   const mobileKey =
     "key flex-1 min-w-0 h-[54px] flex flex-col items-center justify-center gap-1 px-0 cursor-pointer normal-case tracking-normal font-semibold";
 
   return (
     <>
-      {/* Desktop sidebar */}
       <nav
         className={`
           hidden md:flex fixed top-3 left-3 bottom-3 flex-col bg-card shadow-neumorphic z-[100] transition-[width] duration-300 overflow-hidden
           ${collapsed ? "w-[64px]" : "w-[220px]"}
         `}
       >
-        {/* Top: Collapse Button */}
         <div
           className={`p-4 pb-2 flex items-center gap-2 ${collapsed ? "justify-center" : "justify-end"}`}
         >
-          {/* ghost pixel arrow: points where the rail will go, nudges on hover */}
           <button
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -159,7 +146,6 @@ const Header = () => {
           </button>
         </div>
 
-        {/* Middle: Navigation Items */}
         <div className={`flex-1 pb-4 overflow-y-auto overflow-x-hidden scrollbar-thin ${collapsed ? "px-1 pt-3" : "p-3"}`}>
           <div className={`key-stack mt-1 mb-3 rounded-md ${collapsed ? "" : "mx-1"}`}>
           {NAV_SECTIONS.map((s) => {
@@ -178,8 +164,6 @@ const Header = () => {
                 >
                   {s.label}
                 </span>
-                {/* green status LED: lit on the active section (both rooms);
-                    collapsed, it sits centred above the icon */}
                 <span
                   aria-hidden="true"
                   className={`rounded-full shrink-0 ${collapsed ? "order-first w-1.5 h-1.5" : "ml-auto w-2 h-2"}`}
@@ -196,7 +180,6 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Bottom: Theme Toggle */}
         <div className="p-2 flex flex-col gap-1">
           <div
             className={`my-1.5 border-t border-primary/10 ${collapsed ? "mx-2" : "mx-3"}`}
@@ -209,9 +192,6 @@ const Header = () => {
         </div>
       </nav>
 
-      {/* Mobile bottom bar: the sidebar's connected key block, laid out as a
-          row and floating above the bottom edge; the active key sits
-          pressed in with its green LED lit */}
       <nav className="md:hidden fixed left-2 right-2 bottom-[calc(14px+env(safe-area-inset-bottom))] z-[100] key-stack key-row rounded-md">
         {mobilePrimary.map((s) => {
           const isActive = isHome && activeSection === s.id;
@@ -240,7 +220,6 @@ const Header = () => {
         </button>
       </nav>
 
-      {/* Mobile "more" drawer */}
       {moreOpen && (
         <div className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] left-2 right-2 bg-card shadow-neumorphic p-3 z-[101] flex flex-wrap gap-2 justify-center pb-[calc(12px+env(safe-area-inset-bottom))]">
           {mobileSecondary.map((s) => {
@@ -275,7 +254,6 @@ const Header = () => {
         </div>
       )}
 
-      {/* outside the drawer: opening it closes the drawer */}
       <CVDownloadModal
         isOpen={showCVModal}
         onClose={() => setShowCVModal(false)}

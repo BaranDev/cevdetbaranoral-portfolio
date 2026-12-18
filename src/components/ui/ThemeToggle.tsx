@@ -6,16 +6,7 @@ interface ThemeToggleProps {
   className?: string;
 }
 
-/* Voxel panel-mount toggle, static layers from scripts/voxel_build.py
-   (public/voxel/switch-{full|mini}-*.svg, one shared viewBox): a base
-   (brushed plate, beveled frame, slotted screws, recessed label windows,
-   lamp bezels, washer + hex nut) with overlays stacked on it: the lit lamp
-   (warm = light, cool = dark) and the lever for the current state. On a
-   flip the "mid" lever (pointing at you) shows for one step, so the knob
-   visibly swings across. */
 const SIZES = {
-  // box: asset size; plateX / plateW: the plate's front face inside the box;
-  // windows: the recessed label windows (x, y, w, h) in box px
   full: { w: 174, h: 51, plateX: 2, plateW: 168, windows: [[24, 29, 44, 14], [108, 29, 44, 14]] },
   mini: { w: 44, h: 35, plateX: 8, plateW: 32, windows: [] },
 } as const;
@@ -48,7 +39,6 @@ const ThemeToggle = ({ collapsed = false, className = "" }: ThemeToggleProps) =>
       title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
       onClick={flip}
       className={`relative shrink-0 cursor-pointer ${className}`}
-      // the button is the plate; the box (with the knob) may stick out
       style={{ width: s.plateW, height: s.h }}
     >
       <span aria-hidden="true" className="absolute top-0" style={{ left: -s.plateX, width: s.w, height: s.h }}>
