@@ -15,8 +15,11 @@ if (!tpl.includes(ROOT)) throw new Error("dist/index.html has no empty #root to 
 
 // Cloudflare Pages serves 404.html with a 404 status for unknown paths
 // (without it every path answers 200 with the home page); the client router
-// then shows NotFound.
-writeFileSync(at("dist/404.html"), tpl.replace('content="index, follow"', 'content="noindex"'));
+// then replaces the URL with /404, which shows NotFound.
+writeFileSync(
+  at("dist/404.html"),
+  tpl.replace('content="index, follow"', 'content="noindex"').replace(ROOT, `<div id="root">${render("/404")}</div>`),
+);
 writeFileSync(at("dist/index.html"), tpl.replace(ROOT, `<div id="root">${render("/")}</div>`));
 
 const today = new Date().toISOString().slice(0, 10);

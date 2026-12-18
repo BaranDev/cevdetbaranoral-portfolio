@@ -3,6 +3,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from "react-router-dom";
 import Layout from "./components/layout/Layout";
@@ -25,13 +26,15 @@ function AnalyticsTracker() {
 
 // Everything inside the router; the build-time pre-render wraps it in a MemoryRouter
 export function AppRoutes() {
+  const { pathname } = useLocation();
   return (
     <>
       <AnalyticsTracker />
-      <Layout>
+      <Layout nav={pathname === "/"}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/404" element={<NotFound />} />
+          <Route path="*" element={<Navigate to="/404" replace />} />
         </Routes>
       </Layout>
     </>
