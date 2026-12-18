@@ -11,7 +11,7 @@ const NotFound = () => {
         transition={{ duration: 0.6 }}
         className="relative"
       >
-        <h1 className="text-9xl font-black text-primary/10 select-none">404</h1>
+        <h1 className="text-9xl font-black text-primary/10 [text-shadow:none] select-none">404</h1>
         <div className="absolute inset-0 flex items-center justify-center">
           <p className="text-2xl md:text-3xl font-bold text-text">
             Page Not Found
@@ -23,7 +23,7 @@ const NotFound = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.6 }}
-        className="mt-4 text-text/70 max-w-md mx-auto"
+        className="mt-4 text-text max-w-md mx-auto"
       >
         the page you're looking for doesn't exist. maybe it got lost in the ai
         matrix or moved to a different planet.
