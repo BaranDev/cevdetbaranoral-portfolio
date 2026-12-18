@@ -23,11 +23,20 @@ writeFileSync(
 writeFileSync(at("dist/index.html"), tpl.replace(ROOT, `<div id="root">${render("/")}</div>`));
 
 const today = new Date().toISOString().slice(0, 10);
+const cvAlternates = `
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/assets/cv.pdf"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="${SITE}/assets/cv_tr.pdf"/>`;
 writeFileSync(at("dist/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>${SITE}/</loc>
     <lastmod>${today}</lastmod>
+  </url>
+  <url>
+    <loc>${SITE}/assets/cv.pdf</loc>${cvAlternates}
+  </url>
+  <url>
+    <loc>${SITE}/assets/cv_tr.pdf</loc>${cvAlternates}
   </url>
 </urlset>
 `);
