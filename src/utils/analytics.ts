@@ -41,7 +41,6 @@ export function initAnalytics(): void {
 
   window.gtag("js", new Date());
 
-  // We send page views manually so SPA route changes are always tracked.
   window.gtag("config", GA_MEASUREMENT_ID, {
     send_page_view: false,
   });

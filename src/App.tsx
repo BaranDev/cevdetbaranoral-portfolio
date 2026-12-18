@@ -24,7 +24,6 @@ function AnalyticsTracker() {
   return null;
 }
 
-// Everything inside the router; the build-time pre-render wraps it in a MemoryRouter
 export function AppRoutes() {
   const { pathname } = useLocation();
   return (

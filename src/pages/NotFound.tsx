@@ -51,7 +51,6 @@ const NotFound = () => {
         </button>
       </motion.div>
 
-      {/* some background flare */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/5 blur-[100px] rounded-full -z-10" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-magical/5 blur-[120px] rounded-full -z-10 animate-pulse" />
     </div>

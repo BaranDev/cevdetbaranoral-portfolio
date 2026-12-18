@@ -7,10 +7,6 @@ import {
   TILE,
 } from "../../../constants/castle";
 
-/** Curtain wall between the towers. The walk and base run edge to edge;
-    merlons and corbels repeat on a TILE-wide pattern, so they render only
-    as whole tiles, centered — no half-merlon ever collides with a tower,
-    and each tile is symmetric so both tower gaps match. */
 const Wall = ({ style }: { style?: CSSProperties }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [tiles, setTiles] = useState(0);
@@ -34,8 +30,6 @@ const Wall = ({ style }: { style?: CSSProperties }) => {
       className="absolute"
       style={{ height: WALL_H, ...style }}
     >
-      {/* continuous courses (voxel asset, tiles in x), tucked under the
-          towers */}
       <div
         className="absolute"
         style={{
@@ -46,7 +40,6 @@ const Wall = ({ style }: { style?: CSSProperties }) => {
           background: "var(--vx-course) repeat-x",
         }}
       />
-      {/* battlements (voxel tile), snapped to whole tiles, centered */}
       <div
         className="absolute left-1/2 -translate-x-1/2"
         style={{
