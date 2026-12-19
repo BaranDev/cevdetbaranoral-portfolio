@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Zap,
   Github,
+  Smartphone,
 } from "lucide-react";
 import { AnimatedSection, AnimatedItem } from "../ui/animation";
 import { SectionHeading, Chips, Chip, Badge } from "../ui/primitives";
@@ -32,7 +33,7 @@ const ProjectLink = ({
 );
 
 const ProjectCard = ({ project, className }: { project: Project; className?: string }) => {
-  const hasLinks = project.media?.demo || project.media?.mock_demo || project.repo;
+  const hasLinks = project.media?.demo || project.media?.mock_demo || project.repo || project.media?.stores?.length;
   return (
     <AnimatedItem className={className}>
       <article
@@ -91,6 +92,11 @@ const ProjectCard = ({ project, className }: { project: Project; className?: str
                 <Zap size={12} /> Live Board Demo
               </ProjectLink>
             )}
+            {project.media?.stores?.map((s) => (
+              <ProjectLink key={s.href} href={s.href} face="face-blue">
+                <Smartphone size={12} /> {s.label}
+              </ProjectLink>
+            ))}
             {project.repo && (
               <ProjectLink href={project.repo} face="face-white">
                 <Github size={12} /> Source

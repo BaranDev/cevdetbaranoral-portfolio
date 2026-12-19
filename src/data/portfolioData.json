@@ -2,8 +2,8 @@
   "personal": {
     "name": "Cevdet Baran Oral",
     "title": "Full-Stack Developer",
-    "tagline": "SaaS platforms, mobile apps, and AI-powered products. Two degrees by 22. Teknofest 2024 finalist (top 2%).",
-    "bio": "Full-stack developer experienced in building SaaS platforms, mobile applications, and AI-powered products with React, React Native, Node.js, Python, and AWS. Owns the full development lifecycle from design to deployment in agile, cross-functional teams.",
+    "tagline": "Building Vee, the government-supported taxi super-app of North Cyprus. Two degrees by 22. Teknofest 2024 finalist (top 2%).",
+    "bio": "Full-stack developer shipping production mobile, web and backend systems with React Native, Next.js, .NET, Node.js and Python. Currently leading the rider app of Vee, live on the App Store and Google Play. Open to remote and relocation.",
     "profileImage": "/assets/me-4125x4125.jpg",
     "portraitImage": "/assets/hero-portrait.webp",
     "location": "Famagusta, Cyprus",
@@ -31,28 +31,30 @@
       "duration": "Feb 2026 – Present",
       "start": "2026-02",
       "end": null,
-      "description": "Building web, mobile, and backend features end-to-end for enterprise clients like Volvo and Superdrug.",
+      "description": "Building Vee, the government-supported taxi, transfer and hotel super-app of North Cyprus, across React Native mobile, Next.js web and a .NET / SQL Server backend.",
       "achievements": [
         {
-          "metric": "Enterprise",
-          "description": "Clients including Volvo and Superdrug"
+          "metric": "1.6K+",
+          "description": "Monthly active Android devices on the rider app I lead, live on the App Store and Google Play"
         },
         {
-          "metric": "End-to-End",
-          "description": "React Native mobile, Next.js web, .NET / SQL Server backend"
+          "metric": "190+",
+          "description": "Merged pull requests across mobile, web and backend in a 7-person team"
         },
         {
-          "metric": "Standards",
-          "description": "Reusable mobile components, data models, and team-wide coding conventions"
+          "metric": "700+",
+          "description": "Automated tests behind the 2.0 store release"
         }
       ],
       "technologies": [
         {
           "items": [
             "React Native",
+            "Expo",
             "Next.js",
             ".NET",
-            "SQL Server"
+            "SQL Server",
+            "Azure"
           ]
         }
       ]
@@ -220,6 +222,112 @@
     }
   ],
   "projects": [
+    {
+      "id": "vee",
+      "title": "Vee",
+      "priority": "featured",
+      "award": "Officially supported by the TRNC Government",
+      "description": "Taxi, transfer and hotel super-app of North Cyprus. Led the React Native rider app and co-built the driver app: fixed upfront fares, real-time driver tracking, turn-by-turn navigation, card payments and push notifications, on a .NET / SQL Server backend.",
+      "impact": {
+        "metrics": [
+          {
+            "value": "1.6K+",
+            "label": "Monthly Active (Android)"
+          },
+          {
+            "value": "190+",
+            "label": "Merged PRs"
+          },
+          {
+            "value": "7",
+            "label": "Regions Served"
+          }
+        ]
+      },
+      "technologies": {
+        "Mobile": [
+          "React Native",
+          "Expo",
+          "TypeScript"
+        ],
+        "Web": [
+          "Next.js"
+        ],
+        "Backend": [
+          ".NET",
+          "SQL Server",
+          "Azure"
+        ]
+      },
+      "repo": "",
+      "status": "live",
+      "media": {
+        "image": "",
+        "demo": "https://veecyprus.com/en",
+        "stores": [
+          {
+            "label": "Rider iOS",
+            "href": "https://apps.apple.com/app/id6804958359"
+          },
+          {
+            "label": "Rider Android",
+            "href": "https://play.google.com/store/apps/details?id=com.vee.userapp"
+          },
+          {
+            "label": "Driver iOS",
+            "href": "https://apps.apple.com/app/id6799138397"
+          },
+          {
+            "label": "Driver Android",
+            "href": "https://play.google.com/store/apps/details?id=com.vee.driverapp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hatice-capkiner",
+      "title": "Hatice Çapkıner",
+      "priority": "featured",
+      "description": "Website and booking flow for a life coach in Famagusta, led end to end from discovery to handover. Next.js static site on Cloudflare Workers with a Sanity CMS the client edits herself, webhook-driven deploys, Cal.com booking and KVKK-compliant consent.",
+      "impact": {
+        "metrics": [
+          {
+            "value": "100",
+            "label": "Lighthouse SEO"
+          },
+          {
+            "value": "96",
+            "label": "Accessibility"
+          },
+          {
+            "value": "0.8s",
+            "label": "Desktop LCP"
+          }
+        ]
+      },
+      "technologies": {
+        "Web": [
+          "Next.js",
+          "React",
+          "TypeScript"
+        ],
+        "CMS": [
+          "Sanity"
+        ],
+        "Infra": [
+          "Cloudflare Workers"
+        ],
+        "Motion": [
+          "GSAP"
+        ]
+      },
+      "repo": "",
+      "status": "delivered",
+      "media": {
+        "image": "",
+        "demo": "https://haticecapkiner.com"
+      }
+    },
     {
       "id": "taksikibris",
       "title": "TaksiKibris",
