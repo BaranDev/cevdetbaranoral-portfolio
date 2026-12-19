@@ -35,6 +35,7 @@ export interface ProjectMedia {
   image: string;
   demo: string;
   mock_demo?: string;
+  stores?: { label: string; href: string }[];
 }
 
 export interface Project {
