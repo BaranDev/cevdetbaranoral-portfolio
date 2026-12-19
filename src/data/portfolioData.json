@@ -28,8 +28,8 @@
       "company": "Ozbul Bilisim",
       "logo": "/assets/logos/ozbul.png",
       "location": "Famagusta, Cyprus",
-      "duration": "Feb 2026 – Present",
-      "start": "2026-02",
+      "duration": "Mar 2026 – Present",
+      "start": "2026-03",
       "end": null,
       "description": "Building Vee, the government-supported taxi, transfer and hotel super-app of North Cyprus, across React Native mobile, Next.js web and a .NET / SQL Server backend.",
       "achievements": [
