@@ -3,7 +3,7 @@
     "name": "Cevdet Baran Oral",
     "title": "Full-Stack Developer",
     "tagline": "Building Vee, the government-supported taxi super-app of North Cyprus. Two degrees by 22. Teknofest 2024 finalist (top 2%).",
-    "bio": "Full-stack developer shipping production mobile, web and backend systems with React Native, Next.js, .NET, Node.js and Python. Currently leading the rider app of Vee, live on the App Store and Google Play. Open to remote and relocation.",
+    "bio": "Full-stack developer shipping production mobile, web and backend systems with React Native, Next.js, .NET, Node.js and Python. Currently building Vee's rider and driver apps, live on the App Store and Google Play. Open to remote and relocation.",
     "profileImage": "/assets/me-4125x4125.jpg",
     "portraitImage": "/assets/hero-portrait.webp",
     "location": "Famagusta, Cyprus",
@@ -35,7 +35,7 @@
       "achievements": [
         {
           "metric": "1.6K+",
-          "description": "Monthly active Android devices on the rider app I lead, live on the App Store and Google Play"
+          "description": "Monthly active Android devices on the Vee rider app, live on the App Store and Google Play"
         },
         {
           "metric": "190+",
@@ -132,9 +132,9 @@
       "company": "HAVELSAN",
       "logo": "/assets/logos/havelsan.png",
       "location": "Ankara, Turkey",
-      "duration": "Jul 2025 – Aug 2025",
-      "start": "2025-07",
-      "end": "2025-08",
+      "duration": "Jun 2025 – Oct 2025",
+      "start": "2025-06",
+      "end": "2025-10",
       "description": "Implemented a defense-grade HDLC communication protocol from scratch, hitting 98% standards compliance.",
       "achievements": [
         {
@@ -163,8 +163,8 @@
     },
     {
       "id": "datamilk-contract",
-      "title": "Software Engineer (Contract)",
-      "company": "DataMilk",
+      "title": "Software Engineering Intern",
+      "company": "DataMilk (Lazy AI)",
       "logo": "/assets/logos/datamilk.png",
       "location": "Remote",
       "duration": "Jan 2024 – May 2024",
@@ -227,7 +227,7 @@
       "title": "Vee",
       "priority": "featured",
       "award": "Officially supported by the TRNC Government",
-      "description": "Taxi, transfer and hotel super-app of North Cyprus. Led the React Native rider app and co-built the driver app: fixed upfront fares, real-time driver tracking, turn-by-turn navigation, card payments and push notifications, on a .NET / SQL Server backend.",
+      "description": "Taxi, transfer and hotel super-app of North Cyprus. Built most of the React Native rider app and co-built the driver app: fixed upfront fares, real-time driver tracking, turn-by-turn navigation, card payments and push notifications, on a .NET / SQL Server backend.",
       "impact": {
         "metrics": [
           {
